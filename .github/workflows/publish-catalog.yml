@@ -1,0 +1,27 @@
+# Signe et publie le catalogue (nouvelles IA vérifiées) sans nouvel installateur.
+# Le fichier catalog.json est poussé dans ce dépôt (dossier catalog/), puis ce workflow le signe
+# et le place dans la release « catalog » : LocalForge le récupère toutes les 6 heures.
+name: Publier le catalogue
+on:
+  workflow_dispatch:
+  push:
+    paths: ['catalog/catalog.json']
+permissions:
+  contents: write
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Signer
+        env:
+          LOCALFORGE_SIGNING_KEY: ${{ secrets.LOCALFORGE_SIGNING_KEY }}
+        run: cp catalog/catalog.json catalog.json && node tools/sign-release.mjs catalog --file catalog.json
+      - name: Publier dans la release « catalog »
+        run: |
+          gh release view catalog >/dev/null 2>&1 || gh release create catalog --title "Catalogue LocalForge" --notes "Catalogue signé des modèles vérifiés." --latest=false
+          gh release upload catalog catalog.json catalog.json.sig --clobber

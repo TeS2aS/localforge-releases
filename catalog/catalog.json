@@ -1,0 +1,6066 @@
+{
+ "schema": 1,
+ "version": 2026121101,
+ "date": "2026-12-11",
+ "minAppVersion": "0.1.0",
+ "engines": {
+  "ollama": {
+   "name": "Ollama",
+   "kind": "service",
+   "url": "https://ollama.com",
+   "port": 11434,
+   "categories": [
+    "texte",
+    "code",
+    "assistant"
+   ],
+   "description": "Exécute les modèles de langage (texte, code, assistants) en local, sur GPU ou processeur.",
+   "install": {
+    "github": "ollama/ollama",
+    "assets": {
+     "win32-x64": "^ollama-windows-amd64\\.zip$",
+     "linux-x64": "^ollama-linux-amd64\\.tar\\.zst$",
+     "linux-arm64": "^ollama-linux-arm64\\.tar\\.zst$",
+     "darwin-arm64": "^ollama-darwin\\.tgz$",
+     "darwin-x64": "^ollama-darwin\\.tgz$"
+    }
+   },
+   "sizeGB": 4.5
+  },
+  "comfyui": {
+   "name": "ComfyUI",
+   "kind": "service",
+   "url": "https://www.comfy.org",
+   "port": 8188,
+   "categories": [
+    "image",
+    "video",
+    "3d"
+   ],
+   "description": "Moteur de génération par graphes : images, vidéos et objets 3D.",
+   "install": {
+    "source": {
+     "url": "https://github.com/comfyanonymous/ComfyUI/archive/refs/tags/v0.48.0.zip",
+     "sha256": "2bfeb44861a0872d944feae0a508435fb708c5f28f3dc45f2999b994426ab68a",
+     "size": 13845913,
+     "version": "v0.48.0"
+    },
+    "python": "3.12"
+   },
+   "sizeGB": 6
+  },
+  "triposr": {
+   "name": "TripoSR",
+   "kind": "tool",
+   "url": "https://github.com/VAST-AI-Research/TripoSR",
+   "categories": [
+    "3d"
+   ],
+   "description": "Reconstruction 3D rapide d'un objet à partir d'une seule image (export GLB).",
+   "install": {
+    "source": {
+     "url": "https://github.com/VAST-AI-Research/TripoSR/archive/107cefdc244c39106fa830359024f6a2f1c78871.zip",
+     "sha256": "a7b3871a1b4377bef96cbfb99bdc952bdd4f5df9f65fea4208d978a343fd1162",
+     "size": 31282920,
+     "version": "107cefd"
+    },
+    "python": "3.12"
+   },
+   "sizeGB": 5
+  },
+  "piper": {
+   "name": "Piper",
+   "kind": "tool",
+   "url": "https://github.com/OHF-Voice/piper1-gpl",
+   "categories": [
+    "audio"
+   ],
+   "description": "Synthèse vocale locale rapide, sur processeur, avec de nombreuses voix dont des voix françaises.",
+   "install": {
+    "pip": [
+     "piper-tts==1.9.0"
+    ],
+    "python": "3.12"
+   },
+   "sizeGB": 0.3
+  },
+  "whisper": {
+   "name": "faster-whisper",
+   "kind": "tool",
+   "url": "https://github.com/SYSTRAN/faster-whisper",
+   "categories": [
+    "audio"
+   ],
+   "description": "Transcription audio locale (Whisper optimisé CTranslate2), export TXT et SRT.",
+   "install": {
+    "pip": [
+     "faster-whisper==1.2.1"
+    ],
+    "python": "3.12"
+   },
+   "sizeGB": 0.6
+  }
+ },
+ "models": [
+  {
+   "id": "qwen2-5-0-5b",
+   "name": "Qwen2.5 0.5B",
+   "family": "Qwen",
+   "author": "Alibaba Qwen",
+   "variant": "0.5B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "conversation",
+    "tests rapides"
+   ],
+   "sizeGB": 0.4,
+   "req": {
+    "ramGB": 4,
+    "vramGB": 1.5,
+    "minVramGB": 1,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/qwen2.5",
+   "description": "Le plus léger de la famille Qwen : idéal pour vérifier une installation ou tourner sur un petit PC.",
+   "install": {
+    "type": "ollama",
+    "tag": "qwen2.5:0.5b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "qwen2-5-3b",
+   "name": "Qwen2.5 3B",
+   "family": "Qwen",
+   "author": "Alibaba Qwen",
+   "variant": "3B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "conversation",
+    "rédaction",
+    "résumé",
+    "traduction"
+   ],
+   "sizeGB": 1.93,
+   "req": {
+    "ramGB": 6,
+    "vramGB": 3.5,
+    "minVramGB": 2,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "Qwen Research",
+   "url": "https://ollama.com/library/qwen2.5",
+   "description": "Bon compromis qualité/légèreté, multilingue, fonctionne sur processeur.",
+   "install": {
+    "type": "ollama",
+    "tag": "qwen2.5:3b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "qwen2-5-7b",
+   "name": "Qwen2.5 7B",
+   "family": "Qwen",
+   "author": "Alibaba Qwen",
+   "variant": "7B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "conversation",
+    "rédaction",
+    "résumé",
+    "traduction"
+   ],
+   "sizeGB": 4.68,
+   "req": {
+    "ramGB": 10,
+    "vramGB": 6.5,
+    "minVramGB": 4,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/qwen2.5",
+   "description": "Modèle généraliste solide en français, contexte long.",
+   "install": {
+    "type": "ollama",
+    "tag": "qwen2.5:7b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "qwen2-5-14b",
+   "name": "Qwen2.5 14B",
+   "family": "Qwen",
+   "author": "Alibaba Qwen",
+   "variant": "14B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "conversation",
+    "rédaction",
+    "résumé",
+    "traduction",
+    "analyse"
+   ],
+   "sizeGB": 8.99,
+   "req": {
+    "ramGB": 15,
+    "vramGB": 12,
+    "minVramGB": 6,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/qwen2.5",
+   "description": "Plus de raisonnement et de connaissances, demande un GPU de 12 Go pour être fluide.",
+   "install": {
+    "type": "ollama",
+    "tag": "qwen2.5:14b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "qwen3-4b",
+   "name": "Qwen3 4B",
+   "family": "Qwen",
+   "author": "Alibaba Qwen",
+   "variant": "4B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "conversation",
+    "rédaction",
+    "résumé",
+    "traduction",
+    "raisonnement"
+   ],
+   "sizeGB": 2.5,
+   "req": {
+    "ramGB": 7,
+    "vramGB": 4,
+    "minVramGB": 2,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/qwen3",
+   "description": "Génération Qwen3 avec mode réflexion, très efficace pour sa taille.",
+   "install": {
+    "type": "ollama",
+    "tag": "qwen3:4b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "qwen3-8b",
+   "name": "Qwen3 8B",
+   "family": "Qwen",
+   "author": "Alibaba Qwen",
+   "variant": "8B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "conversation",
+    "rédaction",
+    "résumé",
+    "traduction",
+    "raisonnement"
+   ],
+   "sizeGB": 5.23,
+   "req": {
+    "ramGB": 10,
+    "vramGB": 7.5,
+    "minVramGB": 4,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/qwen3",
+   "description": "Généraliste récent, raisonnement explicite activable.",
+   "install": {
+    "type": "ollama",
+    "tag": "qwen3:8b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "qwen3-14b",
+   "name": "Qwen3 14B",
+   "family": "Qwen",
+   "author": "Alibaba Qwen",
+   "variant": "14B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "conversation",
+    "rédaction",
+    "résumé",
+    "traduction",
+    "raisonnement",
+    "analyse"
+   ],
+   "sizeGB": 9.28,
+   "req": {
+    "ramGB": 16,
+    "vramGB": 12,
+    "minVramGB": 6,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/qwen3",
+   "description": "Qwen3 de taille moyenne pour les GPU de 12 Go et plus.",
+   "install": {
+    "type": "ollama",
+    "tag": "qwen3:14b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "mistral-7b",
+   "name": "Mistral 7B Instruct",
+   "family": "Mistral",
+   "author": "Mistral AI",
+   "variant": "7B v0.3 Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "conversation",
+    "rédaction",
+    "résumé",
+    "traduction"
+   ],
+   "sizeGB": 4.37,
+   "req": {
+    "ramGB": 9,
+    "vramGB": 6.5,
+    "minVramGB": 4,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/mistral",
+   "description": "Le classique de Mistral AI, rapide et fiable en français.",
+   "install": {
+    "type": "ollama",
+    "tag": "mistral:7b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "mistral-nemo-12b",
+   "name": "Mistral NeMo 12B",
+   "family": "Mistral",
+   "author": "Mistral AI & NVIDIA",
+   "variant": "12B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "conversation",
+    "rédaction",
+    "résumé",
+    "traduction",
+    "contexte long"
+   ],
+   "sizeGB": 7.07,
+   "req": {
+    "ramGB": 13,
+    "vramGB": 9.5,
+    "minVramGB": 5,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/mistral-nemo",
+   "description": "Contexte de 128k jetons, très bon en langues européennes.",
+   "install": {
+    "type": "ollama",
+    "tag": "mistral-nemo:12b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "mistral-small-24b",
+   "name": "Mistral Small 24B",
+   "family": "Mistral",
+   "author": "Mistral AI",
+   "variant": "24B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "conversation",
+    "rédaction",
+    "résumé",
+    "traduction",
+    "analyse"
+   ],
+   "sizeGB": 14.33,
+   "req": {
+    "ramGB": 22,
+    "vramGB": 18,
+    "minVramGB": 9,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/mistral-small",
+   "description": "Qualité proche des grands modèles, pour GPU de 16 à 24 Go.",
+   "install": {
+    "type": "ollama",
+    "tag": "mistral-small:24b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "deepseek-r1-1-5b",
+   "name": "DeepSeek-R1 Distill 1.5B",
+   "family": "DeepSeek",
+   "author": "DeepSeek",
+   "variant": "1.5B (Qwen distill) Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "raisonnement",
+    "mathématiques"
+   ],
+   "sizeGB": 1.12,
+   "req": {
+    "ramGB": 5,
+    "vramGB": 2.5,
+    "minVramGB": 2,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "MIT",
+   "url": "https://ollama.com/library/deepseek-r1",
+   "description": "Modèle de raisonnement distillé, très léger.",
+   "install": {
+    "type": "ollama",
+    "tag": "deepseek-r1:1.5b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "deepseek-r1-7b",
+   "name": "DeepSeek-R1 Distill 7B",
+   "family": "DeepSeek",
+   "author": "DeepSeek",
+   "variant": "7B (Qwen distill) Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "raisonnement",
+    "mathématiques",
+    "analyse"
+   ],
+   "sizeGB": 4.68,
+   "req": {
+    "ramGB": 10,
+    "vramGB": 6.5,
+    "minVramGB": 4,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "MIT",
+   "url": "https://ollama.com/library/deepseek-r1",
+   "description": "Raisonne étape par étape avant de répondre.",
+   "install": {
+    "type": "ollama",
+    "tag": "deepseek-r1:7b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "deepseek-r1-8b",
+   "name": "DeepSeek-R1 8B",
+   "family": "DeepSeek",
+   "author": "DeepSeek",
+   "variant": "8B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "raisonnement",
+    "mathématiques",
+    "analyse"
+   ],
+   "sizeGB": 5.23,
+   "req": {
+    "ramGB": 10,
+    "vramGB": 7.5,
+    "minVramGB": 4,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "MIT",
+   "url": "https://ollama.com/library/deepseek-r1",
+   "description": "Version 8B mise à jour de la famille R1.",
+   "install": {
+    "type": "ollama",
+    "tag": "deepseek-r1:8b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "deepseek-r1-14b",
+   "name": "DeepSeek-R1 Distill 14B",
+   "family": "DeepSeek",
+   "author": "DeepSeek",
+   "variant": "14B (Qwen distill) Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "raisonnement",
+    "mathématiques",
+    "analyse"
+   ],
+   "sizeGB": 8.99,
+   "req": {
+    "ramGB": 15,
+    "vramGB": 12,
+    "minVramGB": 6,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "MIT",
+   "url": "https://ollama.com/library/deepseek-r1",
+   "description": "Raisonnement plus poussé pour GPU de 12 Go.",
+   "install": {
+    "type": "ollama",
+    "tag": "deepseek-r1:14b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "gemma3-1b",
+   "name": "Gemma 3 1B",
+   "family": "Gemma",
+   "author": "Google",
+   "variant": "1B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "conversation",
+    "résumé"
+   ],
+   "sizeGB": 0.81,
+   "req": {
+    "ramGB": 5,
+    "vramGB": 2,
+    "minVramGB": 1,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "Gemma",
+   "url": "https://ollama.com/library/gemma3",
+   "description": "Très petit modèle Google, utile sur les machines modestes.",
+   "install": {
+    "type": "ollama",
+    "tag": "gemma3:1b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "gemma2-2b",
+   "name": "Gemma 2 2B",
+   "family": "Gemma",
+   "author": "Google",
+   "variant": "2B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "conversation",
+    "rédaction",
+    "résumé",
+    "traduction"
+   ],
+   "sizeGB": 1.63,
+   "req": {
+    "ramGB": 6,
+    "vramGB": 3,
+    "minVramGB": 2,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "Gemma",
+   "url": "https://ollama.com/library/gemma2",
+   "description": "Génération précédente de Gemma, légère et rapide.",
+   "install": {
+    "type": "ollama",
+    "tag": "gemma2:2b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "gemma3-4b",
+   "name": "Gemma 3 4B",
+   "family": "Gemma",
+   "author": "Google",
+   "variant": "4B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "conversation",
+    "rédaction",
+    "résumé",
+    "traduction"
+   ],
+   "sizeGB": 3.35,
+   "req": {
+    "ramGB": 8,
+    "vramGB": 5,
+    "minVramGB": 3,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Gemma",
+   "url": "https://ollama.com/library/gemma3",
+   "description": "Multilingue, bon en français pour sa taille.",
+   "install": {
+    "type": "ollama",
+    "tag": "gemma3:4b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "gemma3-12b",
+   "name": "Gemma 3 12B",
+   "family": "Gemma",
+   "author": "Google",
+   "variant": "12B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "conversation",
+    "rédaction",
+    "résumé",
+    "traduction",
+    "analyse"
+   ],
+   "sizeGB": 8.16,
+   "req": {
+    "ramGB": 14,
+    "vramGB": 11,
+    "minVramGB": 6,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Gemma",
+   "url": "https://ollama.com/library/gemma3",
+   "description": "Gemma de taille moyenne, très bon rapport qualité/mémoire.",
+   "install": {
+    "type": "ollama",
+    "tag": "gemma3:12b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "gemma3-27b",
+   "name": "Gemma 3 27B",
+   "family": "Gemma",
+   "author": "Google",
+   "variant": "27B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "conversation",
+    "rédaction",
+    "résumé",
+    "traduction",
+    "analyse"
+   ],
+   "sizeGB": 17.41,
+   "req": {
+    "ramGB": 26,
+    "vramGB": 22,
+    "minVramGB": 11,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Gemma",
+   "url": "https://ollama.com/library/gemma3",
+   "description": "Le plus grand Gemma 3, pour GPU de 24 Go.",
+   "install": {
+    "type": "ollama",
+    "tag": "gemma3:27b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "llama3-2-3b",
+   "name": "Llama 3.2 3B",
+   "family": "Llama",
+   "author": "Meta",
+   "variant": "3B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "conversation",
+    "rédaction",
+    "résumé",
+    "traduction"
+   ],
+   "sizeGB": 2.02,
+   "req": {
+    "ramGB": 6,
+    "vramGB": 3.5,
+    "minVramGB": 2,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "Llama 3.2",
+   "url": "https://ollama.com/library/llama3.2",
+   "description": "Petit Llama polyvalent.",
+   "install": {
+    "type": "ollama",
+    "tag": "llama3.2:3b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "llama3-1-8b",
+   "name": "Llama 3.1 8B",
+   "family": "Llama",
+   "author": "Meta",
+   "variant": "8B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "conversation",
+    "rédaction",
+    "résumé",
+    "traduction"
+   ],
+   "sizeGB": 4.92,
+   "req": {
+    "ramGB": 10,
+    "vramGB": 7,
+    "minVramGB": 4,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Llama 3.1",
+   "url": "https://ollama.com/library/llama3.1",
+   "description": "Référence 8B de Meta.",
+   "install": {
+    "type": "ollama",
+    "tag": "llama3.1:8b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "phi4-14b",
+   "name": "Phi-4 14B",
+   "family": "Phi",
+   "author": "Microsoft",
+   "variant": "14B Q4_K_M",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "raisonnement",
+    "mathématiques",
+    "analyse"
+   ],
+   "sizeGB": 9.05,
+   "req": {
+    "ramGB": 15,
+    "vramGB": 12,
+    "minVramGB": 6,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "MIT",
+   "url": "https://ollama.com/library/phi4",
+   "description": "Fort en raisonnement et mathématiques.",
+   "install": {
+    "type": "ollama",
+    "tag": "phi4:14b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "gpt-oss-20b",
+   "name": "gpt-oss 20B",
+   "family": "gpt-oss",
+   "author": "OpenAI",
+   "variant": "20B MXFP4",
+   "category": "texte",
+   "engine": "ollama",
+   "tasks": [
+    "raisonnement",
+    "analyse",
+    "conversation"
+   ],
+   "sizeGB": 13.79,
+   "req": {
+    "ramGB": 21,
+    "vramGB": 17.5,
+    "minVramGB": 9,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/gpt-oss",
+   "description": "Modèle ouvert d’OpenAI à mélange d’experts, pour 16 Go de VRAM.",
+   "install": {
+    "type": "ollama",
+    "tag": "gpt-oss:20b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "qwen2-5-coder-1-5b",
+   "name": "Qwen2.5-Coder 1.5B",
+   "family": "Qwen",
+   "author": "Alibaba Qwen",
+   "variant": "1.5B Q4_K_M",
+   "category": "code",
+   "engine": "ollama",
+   "tasks": [
+    "génération de code",
+    "explication",
+    "débogage",
+    "complétion"
+   ],
+   "sizeGB": 0.99,
+   "req": {
+    "ramGB": 5,
+    "vramGB": 2,
+    "minVramGB": 1,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/qwen2.5-coder",
+   "description": "Assistant de code léger, utilisable sur processeur.",
+   "install": {
+    "type": "ollama",
+    "tag": "qwen2.5-coder:1.5b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "qwen2-5-coder-7b",
+   "name": "Qwen2.5-Coder 7B",
+   "family": "Qwen",
+   "author": "Alibaba Qwen",
+   "variant": "7B Q4_K_M",
+   "category": "code",
+   "engine": "ollama",
+   "tasks": [
+    "génération de code",
+    "explication",
+    "débogage"
+   ],
+   "sizeGB": 4.68,
+   "req": {
+    "ramGB": 10,
+    "vramGB": 6.5,
+    "minVramGB": 4,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/qwen2.5-coder",
+   "description": "Excellent modèle de code de taille moyenne.",
+   "install": {
+    "type": "ollama",
+    "tag": "qwen2.5-coder:7b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "qwen2-5-coder-14b",
+   "name": "Qwen2.5-Coder 14B",
+   "family": "Qwen",
+   "author": "Alibaba Qwen",
+   "variant": "14B Q4_K_M",
+   "category": "code",
+   "engine": "ollama",
+   "tasks": [
+    "génération de code",
+    "explication",
+    "débogage",
+    "refactorisation"
+   ],
+   "sizeGB": 8.99,
+   "req": {
+    "ramGB": 15,
+    "vramGB": 12,
+    "minVramGB": 6,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/qwen2.5-coder",
+   "description": "Code de meilleure qualité pour GPU de 12 Go.",
+   "install": {
+    "type": "ollama",
+    "tag": "qwen2.5-coder:14b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "qwen3-coder-30b",
+   "name": "Qwen3-Coder 30B-A3B",
+   "family": "Qwen",
+   "author": "Alibaba Qwen",
+   "variant": "30B MoE Q4_K_M",
+   "category": "code",
+   "engine": "ollama",
+   "tasks": [
+    "génération de code",
+    "explication",
+    "débogage",
+    "agents"
+   ],
+   "sizeGB": 18.56,
+   "req": {
+    "ramGB": 28,
+    "vramGB": 23.5,
+    "minVramGB": 12,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/qwen3-coder",
+   "description": "Mélange d’experts orienté code et agents, pour 24 Go.",
+   "install": {
+    "type": "ollama",
+    "tag": "qwen3-coder:30b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "deepseek-coder-v2-16b",
+   "name": "DeepSeek-Coder-V2 Lite",
+   "family": "DeepSeek",
+   "author": "DeepSeek",
+   "variant": "16B MoE Q4_0",
+   "category": "code",
+   "engine": "ollama",
+   "tasks": [
+    "génération de code",
+    "explication",
+    "débogage"
+   ],
+   "sizeGB": 8.91,
+   "req": {
+    "ramGB": 15,
+    "vramGB": 11.5,
+    "minVramGB": 6,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "DeepSeek",
+   "url": "https://ollama.com/library/deepseek-coder-v2",
+   "description": "Modèle de code à mélange d’experts, rapide pour sa taille.",
+   "install": {
+    "type": "ollama",
+    "tag": "deepseek-coder-v2:16b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "codestral-22b",
+   "name": "Codestral 22B",
+   "family": "Mistral",
+   "author": "Mistral AI",
+   "variant": "22B Q4_0",
+   "category": "code",
+   "engine": "ollama",
+   "tasks": [
+    "génération de code",
+    "explication",
+    "débogage",
+    "80+ langages"
+   ],
+   "sizeGB": 12.57,
+   "req": {
+    "ramGB": 20,
+    "vramGB": 16,
+    "minVramGB": 8,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Mistral Non-Production",
+   "url": "https://ollama.com/library/codestral",
+   "description": "Le modèle de code de Mistral AI.",
+   "install": {
+    "type": "ollama",
+    "tag": "codestral:22b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "codegemma-7b",
+   "name": "CodeGemma 7B",
+   "family": "Gemma",
+   "author": "Google",
+   "variant": "7B Q4_0",
+   "category": "code",
+   "engine": "ollama",
+   "tasks": [
+    "génération de code",
+    "explication",
+    "débogage"
+   ],
+   "sizeGB": 5.01,
+   "req": {
+    "ramGB": 10,
+    "vramGB": 7,
+    "minVramGB": 4,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Gemma",
+   "url": "https://ollama.com/library/codegemma",
+   "description": "Variante code de Gemma.",
+   "install": {
+    "type": "ollama",
+    "tag": "codegemma:7b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "starcoder2-3b",
+   "name": "StarCoder2 3B",
+   "family": "StarCoder",
+   "author": "BigCode",
+   "variant": "3B Q4_0",
+   "category": "code",
+   "engine": "ollama",
+   "tasks": [
+    "complétion",
+    "génération de code"
+   ],
+   "sizeGB": 1.71,
+   "req": {
+    "ramGB": 6,
+    "vramGB": 3,
+    "minVramGB": 2,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "BigCode OpenRAIL-M",
+   "url": "https://ollama.com/library/starcoder2",
+   "description": "Complétion de code compacte.",
+   "install": {
+    "type": "ollama",
+    "tag": "starcoder2:3b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "llama3-2-1b",
+   "name": "Llama 3.2 1B",
+   "family": "Llama",
+   "author": "Meta",
+   "variant": "1B Q8_0",
+   "category": "assistant",
+   "engine": "ollama",
+   "tasks": [
+    "assistant personnel",
+    "questions-réponses",
+    "rédaction"
+   ],
+   "sizeGB": 1.32,
+   "req": {
+    "ramGB": 5,
+    "vramGB": 2.5,
+    "minVramGB": 2,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "Llama 3.2",
+   "url": "https://ollama.com/library/llama3.2",
+   "description": "Assistant minimal pour les machines très modestes.",
+   "install": {
+    "type": "ollama",
+    "tag": "llama3.2:1b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "phi4-mini-3-8b",
+   "name": "Phi-4 mini",
+   "family": "Phi",
+   "author": "Microsoft",
+   "variant": "3.8B Q4_K_M",
+   "category": "assistant",
+   "engine": "ollama",
+   "tasks": [
+    "assistant personnel",
+    "questions-réponses",
+    "rédaction",
+    "raisonnement"
+   ],
+   "sizeGB": 2.49,
+   "req": {
+    "ramGB": 7,
+    "vramGB": 4,
+    "minVramGB": 2,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "MIT",
+   "url": "https://ollama.com/library/phi4-mini",
+   "description": "Assistant compact et rigoureux.",
+   "install": {
+    "type": "ollama",
+    "tag": "phi4-mini:3.8b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "granite3-3-2b",
+   "name": "Granite 3.3 2B",
+   "family": "Granite",
+   "author": "IBM",
+   "variant": "2B Q4_K_M",
+   "category": "assistant",
+   "engine": "ollama",
+   "tasks": [
+    "assistant personnel",
+    "questions-réponses",
+    "rédaction",
+    "résumé de documents"
+   ],
+   "sizeGB": 1.55,
+   "req": {
+    "ramGB": 6,
+    "vramGB": 3,
+    "minVramGB": 2,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/granite3.3",
+   "description": "Assistant d’entreprise léger d’IBM.",
+   "install": {
+    "type": "ollama",
+    "tag": "granite3.3:2b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "granite3-3-8b",
+   "name": "Granite 3.3 8B",
+   "family": "Granite",
+   "author": "IBM",
+   "variant": "8B Q4_K_M",
+   "category": "assistant",
+   "engine": "ollama",
+   "tasks": [
+    "assistant personnel",
+    "questions-réponses",
+    "rédaction",
+    "résumé de documents"
+   ],
+   "sizeGB": 4.94,
+   "req": {
+    "ramGB": 10,
+    "vramGB": 7,
+    "minVramGB": 4,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/granite3.3",
+   "description": "Assistant d’entreprise, suit bien les consignes.",
+   "install": {
+    "type": "ollama",
+    "tag": "granite3.3:8b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "hermes3-8b",
+   "name": "Hermes 3 8B",
+   "family": "Hermes",
+   "author": "Nous Research",
+   "variant": "8B Q4_0",
+   "category": "assistant",
+   "engine": "ollama",
+   "tasks": [
+    "assistant personnel",
+    "questions-réponses",
+    "rédaction",
+    "jeu de rôle"
+   ],
+   "sizeGB": 4.66,
+   "req": {
+    "ramGB": 10,
+    "vramGB": 6.5,
+    "minVramGB": 4,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "Llama 3",
+   "url": "https://ollama.com/library/hermes3",
+   "description": "Assistant conversationnel polyvalent.",
+   "install": {
+    "type": "ollama",
+    "tag": "hermes3:8b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "smollm2-1-7b",
+   "name": "SmolLM2 1.7B",
+   "family": "SmolLM",
+   "author": "Hugging Face",
+   "variant": "1.7B Q8_0",
+   "category": "assistant",
+   "engine": "ollama",
+   "tasks": [
+    "assistant personnel",
+    "questions-réponses",
+    "rédaction"
+   ],
+   "sizeGB": 1.82,
+   "req": {
+    "ramGB": 6,
+    "vramGB": 3,
+    "minVramGB": 2,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/smollm2",
+   "description": "Petit assistant rapide sur processeur.",
+   "install": {
+    "type": "ollama",
+    "tag": "smollm2:1.7b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "tinyllama-1-1b",
+   "name": "TinyLlama 1.1B",
+   "family": "Llama",
+   "author": "TinyLlama",
+   "variant": "1.1B Q4_0",
+   "category": "assistant",
+   "engine": "ollama",
+   "tasks": [
+    "tests",
+    "conversation simple"
+   ],
+   "sizeGB": 0.64,
+   "req": {
+    "ramGB": 4,
+    "vramGB": 2,
+    "minVramGB": 1,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "Apache-2.0",
+   "url": "https://ollama.com/library/tinyllama",
+   "description": "Très léger, pour tester sur n’importe quel PC.",
+   "install": {
+    "type": "ollama",
+    "tag": "tinyllama:1.1b"
+   },
+   "ui": "chat"
+  },
+  {
+   "id": "sd15",
+   "name": "Stable Diffusion 1.5",
+   "family": "Stable Diffusion",
+   "author": "Runway / Stability AI",
+   "variant": "v1.5 pruned EMA fp16",
+   "category": "image",
+   "engine": "comfyui",
+   "tasks": [
+    "texte vers image",
+    "image vers image"
+   ],
+   "sizeGB": 2.13,
+   "req": {
+    "ramGB": 8,
+    "vramGB": 4,
+    "minVramGB": 2,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "CreativeML OpenRAIL-M",
+   "url": "https://huggingface.co/Comfy-Org/stable-diffusion-v1-5-archive",
+   "description": "Le modèle d’image historique : léger, rapide, énorme écosystème.",
+   "install": {
+    "type": "comfyui",
+    "files": [
+     {
+      "repo": "Comfy-Org/stable-diffusion-v1-5-archive",
+      "path": "v1-5-pruned-emaonly-fp16.safetensors",
+      "dir": "checkpoints",
+      "role": "ckpt"
+     }
+    ]
+   },
+   "workflows": [
+    "sd15-txt2img",
+    "sd15-img2img"
+   ],
+   "ui": "workflow"
+  },
+  {
+   "id": "sd15-img2img",
+   "name": "Stable Diffusion 1.5 (retouche)",
+   "family": "Stable Diffusion",
+   "author": "Runway / Stability AI",
+   "variant": "v1.5 image vers image",
+   "category": "image",
+   "engine": "comfyui",
+   "tasks": [
+    "image vers image",
+    "variation"
+   ],
+   "sizeGB": 2.13,
+   "req": {
+    "ramGB": 8,
+    "vramGB": 4,
+    "minVramGB": 2,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "CreativeML OpenRAIL-M",
+   "url": "https://huggingface.co/Comfy-Org/stable-diffusion-v1-5-archive",
+   "description": "Même poids que SD 1.5, présenté pour transformer une image de départ.",
+   "install": {
+    "type": "comfyui",
+    "files": [
+     {
+      "repo": "Comfy-Org/stable-diffusion-v1-5-archive",
+      "path": "v1-5-pruned-emaonly-fp16.safetensors",
+      "dir": "checkpoints",
+      "role": "ckpt"
+     }
+    ]
+   },
+   "workflows": [
+    "sd15-img2img",
+    "sd15-txt2img"
+   ],
+   "ui": "workflow"
+  },
+  {
+   "id": "sdxl-base",
+   "name": "SDXL 1.0 Base",
+   "family": "SDXL",
+   "author": "Stability AI",
+   "variant": "base 1.0",
+   "category": "image",
+   "engine": "comfyui",
+   "tasks": [
+    "texte vers image",
+    "image vers image"
+   ],
+   "sizeGB": 6.94,
+   "req": {
+    "ramGB": 16,
+    "vramGB": 8,
+    "minVramGB": 6,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "OpenRAIL++-M",
+   "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+   "description": "Images 1024×1024 détaillées.",
+   "install": {
+    "type": "comfyui",
+    "files": [
+     {
+      "repo": "stabilityai/stable-diffusion-xl-base-1.0",
+      "path": "sd_xl_base_1.0.safetensors",
+      "dir": "checkpoints",
+      "role": "ckpt"
+     }
+    ]
+   },
+   "workflows": [
+    "sdxl-txt2img",
+    "sdxl-img2img"
+   ],
+   "ui": "workflow"
+  },
+  {
+   "id": "sdxl-img2img",
+   "name": "SDXL 1.0 (retouche)",
+   "family": "SDXL",
+   "author": "Stability AI",
+   "variant": "base 1.0 image vers image",
+   "category": "image",
+   "engine": "comfyui",
+   "tasks": [
+    "image vers image"
+   ],
+   "sizeGB": 6.94,
+   "req": {
+    "ramGB": 16,
+    "vramGB": 8,
+    "minVramGB": 6,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "OpenRAIL++-M",
+   "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+   "description": "SDXL appliqué à une image de départ.",
+   "install": {
+    "type": "comfyui",
+    "files": [
+     {
+      "repo": "stabilityai/stable-diffusion-xl-base-1.0",
+      "path": "sd_xl_base_1.0.safetensors",
+      "dir": "checkpoints",
+      "role": "ckpt"
+     }
+    ]
+   },
+   "workflows": [
+    "sdxl-img2img",
+    "sdxl-txt2img"
+   ],
+   "ui": "workflow"
+  },
+  {
+   "id": "sdxl-turbo",
+   "name": "SDXL Turbo",
+   "family": "SDXL",
+   "author": "Stability AI",
+   "variant": "turbo fp16 (1 à 4 étapes)",
+   "category": "image",
+   "engine": "comfyui",
+   "tasks": [
+    "texte vers image",
+    "temps réel"
+   ],
+   "sizeGB": 6.94,
+   "req": {
+    "ramGB": 16,
+    "vramGB": 8,
+    "minVramGB": 6,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "SAI Non-Commercial Research",
+   "url": "https://huggingface.co/stabilityai/sdxl-turbo",
+   "description": "Une image en une étape, en 512×512.",
+   "install": {
+    "type": "comfyui",
+    "files": [
+     {
+      "repo": "stabilityai/sdxl-turbo",
+      "path": "sd_xl_turbo_1.0_fp16.safetensors",
+      "dir": "checkpoints",
+      "role": "ckpt"
+     }
+    ]
+   },
+   "workflows": [
+    "sdxl-turbo-txt2img"
+   ],
+   "ui": "workflow"
+  },
+  {
+   "id": "sdxl-lightning",
+   "name": "SDXL Lightning 4 étapes",
+   "family": "SDXL",
+   "author": "ByteDance",
+   "variant": "4-step checkpoint",
+   "category": "image",
+   "engine": "comfyui",
+   "tasks": [
+    "texte vers image",
+    "rapide"
+   ],
+   "sizeGB": 6.94,
+   "req": {
+    "ramGB": 16,
+    "vramGB": 8,
+    "minVramGB": 6,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "OpenRAIL++-M",
+   "url": "https://huggingface.co/ByteDance/SDXL-Lightning",
+   "description": "Qualité SDXL en 4 étapes.",
+   "install": {
+    "type": "comfyui",
+    "files": [
+     {
+      "repo": "ByteDance/SDXL-Lightning",
+      "path": "sdxl_lightning_4step.safetensors",
+      "dir": "checkpoints",
+      "role": "ckpt"
+     }
+    ]
+   },
+   "workflows": [
+    "sdxl-lightning-txt2img"
+   ],
+   "ui": "workflow"
+  },
+  {
+   "id": "flux1-schnell",
+   "name": "FLUX.1 [schnell]",
+   "family": "FLUX",
+   "author": "Black Forest Labs",
+   "variant": "fp8 tout-en-un",
+   "category": "image",
+   "engine": "comfyui",
+   "tasks": [
+    "texte vers image",
+    "texte dans l’image"
+   ],
+   "sizeGB": 17.24,
+   "req": {
+    "ramGB": 32,
+    "vramGB": 12,
+    "minVramGB": 8,
+    "cpu": false,
+    "accel": "required"
+   },
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+   "description": "Très bonne compréhension des prompts en 4 étapes.",
+   "install": {
+    "type": "comfyui",
+    "files": [
+     {
+      "repo": "Comfy-Org/flux1-schnell",
+      "path": "flux1-schnell-fp8.safetensors",
+      "dir": "checkpoints",
+      "role": "ckpt"
+     }
+    ]
+   },
+   "workflows": [
+    "flux-schnell-txt2img"
+   ],
+   "ui": "workflow"
+  },
+  {
+   "id": "flux1-dev",
+   "name": "FLUX.1 [dev]",
+   "family": "FLUX",
+   "author": "Black Forest Labs",
+   "variant": "fp8 tout-en-un",
+   "category": "image",
+   "engine": "comfyui",
+   "tasks": [
+    "texte vers image",
+    "photoréalisme"
+   ],
+   "sizeGB": 17.25,
+   "req": {
+    "ramGB": 32,
+    "vramGB": 12,
+    "minVramGB": 8,
+    "cpu": false,
+    "accel": "required"
+   },
+   "license": "FLUX.1 [dev] Non-Commercial",
+   "url": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+   "description": "Qualité supérieure, 20 étapes, usage non commercial.",
+   "install": {
+    "type": "comfyui",
+    "files": [
+     {
+      "repo": "Comfy-Org/flux1-dev",
+      "path": "flux1-dev-fp8.safetensors",
+      "dir": "checkpoints",
+      "role": "ckpt"
+     }
+    ]
+   },
+   "workflows": [
+    "flux-dev-txt2img"
+   ],
+   "ui": "workflow"
+  },
+  {
+   "id": "ltxv-2b-t2v",
+   "name": "LTX-Video 2B",
+   "family": "LTX-Video",
+   "author": "Lightricks",
+   "variant": "v0.9.5 texte vers vidéo",
+   "category": "video",
+   "engine": "comfyui",
+   "tasks": [
+    "texte vers vidéo"
+   ],
+   "sizeGB": 11.23,
+   "req": {
+    "ramGB": 24,
+    "vramGB": 12,
+    "minVramGB": 8,
+    "cpu": false,
+    "accel": "required"
+   },
+   "license": "LTXV Open Weights",
+   "url": "https://huggingface.co/Lightricks/LTX-Video",
+   "description": "Vidéo rapide 768×512 à 24 i/s.",
+   "install": {
+    "type": "comfyui",
+    "files": [
+     {
+      "repo": "Lightricks/LTX-Video",
+      "path": "ltx-video-2b-v0.9.5.safetensors",
+      "dir": "checkpoints",
+      "role": "ckpt"
+     },
+     {
+      "repo": "comfyanonymous/flux_text_encoders",
+      "path": "t5xxl_fp8_e4m3fn.safetensors",
+      "dir": "text_encoders",
+      "role": "t5"
+     }
+    ]
+   },
+   "workflows": [
+    "ltxv-t2v",
+    "ltxv-i2v"
+   ],
+   "ui": "workflow"
+  },
+  {
+   "id": "ltxv-2b-i2v",
+   "name": "LTX-Video 2B (animer une image)",
+   "family": "LTX-Video",
+   "author": "Lightricks",
+   "variant": "v0.9.5 image vers vidéo",
+   "category": "video",
+   "engine": "comfyui",
+   "tasks": [
+    "image vers vidéo"
+   ],
+   "sizeGB": 11.23,
+   "req": {
+    "ramGB": 24,
+    "vramGB": 12,
+    "minVramGB": 8,
+    "cpu": false,
+    "accel": "required"
+   },
+   "license": "LTXV Open Weights",
+   "url": "https://huggingface.co/Lightricks/LTX-Video",
+   "description": "Anime une image de départ selon un prompt.",
+   "install": {
+    "type": "comfyui",
+    "files": [
+     {
+      "repo": "Lightricks/LTX-Video",
+      "path": "ltx-video-2b-v0.9.5.safetensors",
+      "dir": "checkpoints",
+      "role": "ckpt"
+     },
+     {
+      "repo": "comfyanonymous/flux_text_encoders",
+      "path": "t5xxl_fp8_e4m3fn.safetensors",
+      "dir": "text_encoders",
+      "role": "t5"
+     }
+    ]
+   },
+   "workflows": [
+    "ltxv-i2v",
+    "ltxv-t2v"
+   ],
+   "ui": "workflow"
+  },
+  {
+   "id": "wan21-t2v-1.3b",
+   "name": "Wan 2.1 T2V 1.3B",
+   "family": "Wan",
+   "author": "Alibaba Wan",
+   "variant": "1.3B fp16 480p",
+   "category": "video",
+   "engine": "comfyui",
+   "tasks": [
+    "texte vers vidéo"
+   ],
+   "sizeGB": 9.83,
+   "req": {
+    "ramGB": 16,
+    "vramGB": 8,
+    "minVramGB": 6,
+    "cpu": false,
+    "accel": "required"
+   },
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B",
+   "description": "La vidéo de qualité la plus accessible : tourne avec 8 Go de VRAM.",
+   "install": {
+    "type": "comfyui",
+    "files": [
+     {
+      "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "path": "split_files/diffusion_models/wan2.1_t2v_1.3B_fp16.safetensors",
+      "dir": "diffusion_models",
+      "role": "unet"
+     },
+     {
+      "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "path": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "dir": "text_encoders",
+      "role": "umt5"
+     },
+     {
+      "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "path": "split_files/vae/wan_2.1_vae.safetensors",
+      "dir": "vae",
+      "role": "vae"
+     }
+    ]
+   },
+   "workflows": [
+    "wan21-t2v"
+   ],
+   "ui": "workflow"
+  },
+  {
+   "id": "wan21-t2v-14b",
+   "name": "Wan 2.1 T2V 14B",
+   "family": "Wan",
+   "author": "Alibaba Wan",
+   "variant": "14B fp8",
+   "category": "video",
+   "engine": "comfyui",
+   "tasks": [
+    "texte vers vidéo"
+   ],
+   "sizeGB": 21.28,
+   "req": {
+    "ramGB": 48,
+    "vramGB": 24,
+    "minVramGB": 12,
+    "cpu": false,
+    "accel": "required"
+   },
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-14B",
+   "description": "Vidéo haute qualité, pour grosses cartes graphiques.",
+   "install": {
+    "type": "comfyui",
+    "files": [
+     {
+      "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "path": "split_files/diffusion_models/wan2.1_t2v_14B_fp8_e4m3fn.safetensors",
+      "dir": "diffusion_models",
+      "role": "unet"
+     },
+     {
+      "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "path": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "dir": "text_encoders",
+      "role": "umt5"
+     },
+     {
+      "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "path": "split_files/vae/wan_2.1_vae.safetensors",
+      "dir": "vae",
+      "role": "vae"
+     }
+    ]
+   },
+   "workflows": [
+    "wan21-t2v"
+   ],
+   "ui": "workflow"
+  },
+  {
+   "id": "wan21-i2v-14b",
+   "name": "Wan 2.1 I2V 14B 480p",
+   "family": "Wan",
+   "author": "Alibaba Wan",
+   "variant": "14B fp8 image vers vidéo",
+   "category": "video",
+   "engine": "comfyui",
+   "tasks": [
+    "image vers vidéo"
+   ],
+   "sizeGB": 24.65,
+   "req": {
+    "ramGB": 48,
+    "vramGB": 24,
+    "minVramGB": 12,
+    "cpu": false,
+    "accel": "required"
+   },
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P",
+   "description": "Anime une image avec la qualité Wan 14B.",
+   "install": {
+    "type": "comfyui",
+    "files": [
+     {
+      "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "path": "split_files/diffusion_models/wan2.1_i2v_480p_14B_fp8_e4m3fn.safetensors",
+      "dir": "diffusion_models",
+      "role": "unet"
+     },
+     {
+      "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "path": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "dir": "text_encoders",
+      "role": "umt5"
+     },
+     {
+      "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "path": "split_files/vae/wan_2.1_vae.safetensors",
+      "dir": "vae",
+      "role": "vae"
+     },
+     {
+      "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "path": "split_files/clip_vision/clip_vision_h.safetensors",
+      "dir": "clip_vision",
+      "role": "clipvision"
+     }
+    ]
+   },
+   "workflows": [
+    "wan21-i2v"
+   ],
+   "ui": "workflow"
+  },
+  {
+   "id": "wan22-ti2v-5b",
+   "name": "Wan 2.2 TI2V 5B",
+   "family": "Wan",
+   "author": "Alibaba Wan",
+   "variant": "5B fp16 texte/image vers vidéo",
+   "category": "video",
+   "engine": "comfyui",
+   "tasks": [
+    "texte vers vidéo",
+    "image vers vidéo"
+   ],
+   "sizeGB": 18.15,
+   "req": {
+    "ramGB": 32,
+    "vramGB": 12,
+    "minVramGB": 8,
+    "cpu": false,
+    "accel": "required"
+   },
+   "license": "Apache-2.0",
+   "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+   "description": "Wan 2.2 compact : vidéo 720p depuis un texte ou une image.",
+   "install": {
+    "type": "comfyui",
+    "files": [
+     {
+      "repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+      "path": "split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors",
+      "dir": "diffusion_models",
+      "role": "unet"
+     },
+     {
+      "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "path": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "dir": "text_encoders",
+      "role": "umt5"
+     },
+     {
+      "repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+      "path": "split_files/vae/wan2.2_vae.safetensors",
+      "dir": "vae",
+      "role": "vae"
+     }
+    ]
+   },
+   "workflows": [
+    "wan22-ti2v"
+   ],
+   "ui": "workflow"
+  },
+  {
+   "id": "hunyuan3d-2",
+   "name": "Hunyuan3D 2.0",
+   "family": "Hunyuan3D",
+   "author": "Tencent",
+   "variant": "DiT v2.0 fp16 (forme)",
+   "category": "3d",
+   "engine": "comfyui",
+   "tasks": [
+    "image vers 3D"
+   ],
+   "sizeGB": 4.93,
+   "req": {
+    "ramGB": 16,
+    "vramGB": 8,
+    "minVramGB": 6,
+    "cpu": false,
+    "accel": "required"
+   },
+   "license": "Tencent Hunyuan Community",
+   "url": "https://huggingface.co/tencent/Hunyuan3D-2",
+   "description": "Génère un maillage 3D détaillé depuis une image.",
+   "install": {
+    "type": "comfyui",
+    "files": [
+     {
+      "repo": "tencent/Hunyuan3D-2",
+      "path": "hunyuan3d-dit-v2-0/model.fp16.safetensors",
+      "dir": "checkpoints",
+      "role": "ckpt",
+      "name": "hunyuan3d-dit-v2-0.fp16.safetensors"
+     }
+    ]
+   },
+   "workflows": [
+    "hunyuan3d-img"
+   ],
+   "ui": "workflow"
+  },
+  {
+   "id": "hunyuan3d-2mv",
+   "name": "Hunyuan3D 2mv",
+   "family": "Hunyuan3D",
+   "author": "Tencent",
+   "variant": "DiT multi-vues fp16",
+   "category": "3d",
+   "engine": "comfyui",
+   "tasks": [
+    "plusieurs vues vers 3D"
+   ],
+   "sizeGB": 4.93,
+   "req": {
+    "ramGB": 16,
+    "vramGB": 8,
+    "minVramGB": 6,
+    "cpu": false,
+    "accel": "required"
+   },
+   "license": "Tencent Hunyuan Community",
+   "url": "https://huggingface.co/tencent/Hunyuan3D-2mv",
+   "description": "Reconstruit un objet à partir de vues avant, gauche, arrière et droite.",
+   "install": {
+    "type": "comfyui",
+    "files": [
+     {
+      "repo": "tencent/Hunyuan3D-2mv",
+      "path": "hunyuan3d-dit-v2-mv/model.fp16.safetensors",
+      "dir": "checkpoints",
+      "role": "ckpt",
+      "name": "hunyuan3d-dit-v2-mv.fp16.safetensors"
+     }
+    ]
+   },
+   "workflows": [
+    "hunyuan3d-mv"
+   ],
+   "ui": "workflow"
+  },
+  {
+   "id": "hunyuan3d-2mini",
+   "name": "Hunyuan3D 2mini",
+   "family": "Hunyuan3D",
+   "author": "Tencent",
+   "variant": "DiT mini fp16",
+   "category": "3d",
+   "engine": "comfyui",
+   "tasks": [
+    "image vers 3D"
+   ],
+   "sizeGB": 3.82,
+   "req": {
+    "ramGB": 12,
+    "vramGB": 6,
+    "minVramGB": 4,
+    "cpu": false,
+    "accel": "required"
+   },
+   "license": "Tencent Hunyuan Community",
+   "url": "https://huggingface.co/tencent/Hunyuan3D-2mini",
+   "description": "Version allégée pour les cartes de 6 Go.",
+   "install": {
+    "type": "comfyui",
+    "files": [
+     {
+      "repo": "tencent/Hunyuan3D-2mini",
+      "path": "hunyuan3d-dit-v2-mini/model.fp16.safetensors",
+      "dir": "checkpoints",
+      "role": "ckpt",
+      "name": "hunyuan3d-dit-v2-mini.fp16.safetensors"
+     }
+    ]
+   },
+   "workflows": [
+    "hunyuan3d-img"
+   ],
+   "ui": "workflow"
+  },
+  {
+   "id": "triposr",
+   "name": "TripoSR",
+   "family": "TripoSR",
+   "author": "Stability AI & Tripo AI",
+   "variant": "model.ckpt",
+   "category": "3d",
+   "engine": "triposr",
+   "tasks": [
+    "image vers 3D",
+    "export GLB"
+   ],
+   "sizeGB": 1.85,
+   "req": {
+    "ramGB": 8,
+    "vramGB": 6,
+    "minVramGB": 4,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "MIT",
+   "url": "https://huggingface.co/stabilityai/TripoSR",
+   "description": "Reconstruction 3D en quelques secondes depuis une seule image, détourage automatique.",
+   "install": {
+    "type": "triposr",
+    "repo": "stabilityai/TripoSR",
+    "files": [
+     "model.ckpt",
+     "config.yaml"
+    ]
+   },
+   "ui": "triposr"
+  },
+  {
+   "id": "piper-fr_FR-siwis-medium",
+   "name": "Voix Siwis (français, féminine)",
+   "family": "Piper",
+   "author": "Rhasspy / OHF-Voice",
+   "variant": "fr_FR-siwis-medium (medium)",
+   "category": "audio",
+   "engine": "piper",
+   "tasks": [
+    "texte vers parole",
+    "français"
+   ],
+   "sizeGB": 0.06,
+   "req": {
+    "ramGB": 1,
+    "vramGB": 0,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "MIT (voix : voir la fiche)",
+   "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/siwis/medium",
+   "description": "Voix française féminine claire, la plus naturelle des voix FR de Piper.",
+   "install": {
+    "type": "piper",
+    "voice": "fr_FR-siwis-medium",
+    "repo": "rhasspy/piper-voices",
+    "files": [
+     "fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx",
+     "fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx.json"
+    ]
+   },
+   "ui": "tts",
+   "lang": "français"
+  },
+  {
+   "id": "piper-fr_FR-upmc-medium",
+   "name": "Voix UPMC (français, 2 locuteurs)",
+   "family": "Piper",
+   "author": "Rhasspy / OHF-Voice",
+   "variant": "fr_FR-upmc-medium (medium)",
+   "category": "audio",
+   "engine": "piper",
+   "tasks": [
+    "texte vers parole",
+    "français"
+   ],
+   "sizeGB": 0.08,
+   "req": {
+    "ramGB": 1,
+    "vramGB": 0,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "MIT (voix : voir la fiche)",
+   "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/upmc/medium",
+   "description": "Voix française avec deux locuteurs (Jessica, Pierre).",
+   "install": {
+    "type": "piper",
+    "voice": "fr_FR-upmc-medium",
+    "repo": "rhasspy/piper-voices",
+    "files": [
+     "fr/fr_FR/upmc/medium/fr_FR-upmc-medium.onnx",
+     "fr/fr_FR/upmc/medium/fr_FR-upmc-medium.onnx.json"
+    ]
+   },
+   "ui": "tts",
+   "lang": "français"
+  },
+  {
+   "id": "piper-fr_FR-tom-medium",
+   "name": "Voix Tom (français, masculine)",
+   "family": "Piper",
+   "author": "Rhasspy / OHF-Voice",
+   "variant": "fr_FR-tom-medium (medium)",
+   "category": "audio",
+   "engine": "piper",
+   "tasks": [
+    "texte vers parole",
+    "français"
+   ],
+   "sizeGB": 0.06,
+   "req": {
+    "ramGB": 1,
+    "vramGB": 0,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "MIT (voix : voir la fiche)",
+   "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/tom/medium",
+   "description": "Voix française masculine.",
+   "install": {
+    "type": "piper",
+    "voice": "fr_FR-tom-medium",
+    "repo": "rhasspy/piper-voices",
+    "files": [
+     "fr/fr_FR/tom/medium/fr_FR-tom-medium.onnx",
+     "fr/fr_FR/tom/medium/fr_FR-tom-medium.onnx.json"
+    ]
+   },
+   "ui": "tts",
+   "lang": "français"
+  },
+  {
+   "id": "piper-fr_FR-gilles-low",
+   "name": "Voix Gilles (français, légère)",
+   "family": "Piper",
+   "author": "Rhasspy / OHF-Voice",
+   "variant": "fr_FR-gilles-low (low)",
+   "category": "audio",
+   "engine": "piper",
+   "tasks": [
+    "texte vers parole",
+    "français"
+   ],
+   "sizeGB": 0.06,
+   "req": {
+    "ramGB": 1,
+    "vramGB": 0,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "MIT (voix : voir la fiche)",
+   "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/gilles/low",
+   "description": "Voix française masculine, qualité basse, très rapide.",
+   "install": {
+    "type": "piper",
+    "voice": "fr_FR-gilles-low",
+    "repo": "rhasspy/piper-voices",
+    "files": [
+     "fr/fr_FR/gilles/low/fr_FR-gilles-low.onnx",
+     "fr/fr_FR/gilles/low/fr_FR-gilles-low.onnx.json"
+    ]
+   },
+   "ui": "tts",
+   "lang": "français"
+  },
+  {
+   "id": "piper-en_US-lessac-medium",
+   "name": "Voix Lessac (anglais US)",
+   "family": "Piper",
+   "author": "Rhasspy / OHF-Voice",
+   "variant": "en_US-lessac-medium (medium)",
+   "category": "audio",
+   "engine": "piper",
+   "tasks": [
+    "texte vers parole",
+    "anglais"
+   ],
+   "sizeGB": 0.06,
+   "req": {
+    "ramGB": 1,
+    "vramGB": 0,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "MIT (voix : voir la fiche)",
+   "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/lessac/medium",
+   "description": "Voix anglaise américaine de référence.",
+   "install": {
+    "type": "piper",
+    "voice": "en_US-lessac-medium",
+    "repo": "rhasspy/piper-voices",
+    "files": [
+     "en/en_US/lessac/medium/en_US-lessac-medium.onnx",
+     "en/en_US/lessac/medium/en_US-lessac-medium.onnx.json"
+    ]
+   },
+   "ui": "tts",
+   "lang": "anglais"
+  },
+  {
+   "id": "piper-en_GB-alan-medium",
+   "name": "Voix Alan (anglais UK)",
+   "family": "Piper",
+   "author": "Rhasspy / OHF-Voice",
+   "variant": "en_GB-alan-medium (medium)",
+   "category": "audio",
+   "engine": "piper",
+   "tasks": [
+    "texte vers parole",
+    "anglais"
+   ],
+   "sizeGB": 0.06,
+   "req": {
+    "ramGB": 1,
+    "vramGB": 0,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "MIT (voix : voir la fiche)",
+   "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alan/medium",
+   "description": "Voix anglaise britannique masculine.",
+   "install": {
+    "type": "piper",
+    "voice": "en_GB-alan-medium",
+    "repo": "rhasspy/piper-voices",
+    "files": [
+     "en/en_GB/alan/medium/en_GB-alan-medium.onnx",
+     "en/en_GB/alan/medium/en_GB-alan-medium.onnx.json"
+    ]
+   },
+   "ui": "tts",
+   "lang": "anglais"
+  },
+  {
+   "id": "piper-de_DE-thorsten-medium",
+   "name": "Voix Thorsten (allemand)",
+   "family": "Piper",
+   "author": "Rhasspy / OHF-Voice",
+   "variant": "de_DE-thorsten-medium (medium)",
+   "category": "audio",
+   "engine": "piper",
+   "tasks": [
+    "texte vers parole",
+    "allemand"
+   ],
+   "sizeGB": 0.06,
+   "req": {
+    "ramGB": 1,
+    "vramGB": 0,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "MIT (voix : voir la fiche)",
+   "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/medium",
+   "description": "Voix allemande masculine.",
+   "install": {
+    "type": "piper",
+    "voice": "de_DE-thorsten-medium",
+    "repo": "rhasspy/piper-voices",
+    "files": [
+     "de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx",
+     "de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx.json"
+    ]
+   },
+   "ui": "tts",
+   "lang": "allemand"
+  },
+  {
+   "id": "piper-es_ES-davefx-medium",
+   "name": "Voix DaveFX (espagnol)",
+   "family": "Piper",
+   "author": "Rhasspy / OHF-Voice",
+   "variant": "es_ES-davefx-medium (medium)",
+   "category": "audio",
+   "engine": "piper",
+   "tasks": [
+    "texte vers parole",
+    "espagnol"
+   ],
+   "sizeGB": 0.06,
+   "req": {
+    "ramGB": 1,
+    "vramGB": 0,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "MIT (voix : voir la fiche)",
+   "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/davefx/medium",
+   "description": "Voix espagnole masculine.",
+   "install": {
+    "type": "piper",
+    "voice": "es_ES-davefx-medium",
+    "repo": "rhasspy/piper-voices",
+    "files": [
+     "es/es_ES/davefx/medium/es_ES-davefx-medium.onnx",
+     "es/es_ES/davefx/medium/es_ES-davefx-medium.onnx.json"
+    ]
+   },
+   "ui": "tts",
+   "lang": "espagnol"
+  },
+  {
+   "id": "whisper-tiny",
+   "name": "Whisper Tiny",
+   "family": "Whisper",
+   "author": "OpenAI (conversion SYSTRAN)",
+   "variant": "tiny CTranslate2",
+   "category": "audio",
+   "engine": "whisper",
+   "tasks": [
+    "transcription",
+    "sous-titres SRT",
+    "multilingue"
+   ],
+   "sizeGB": 0.08,
+   "req": {
+    "ramGB": 1,
+    "vramGB": 1,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "MIT",
+   "url": "https://huggingface.co/Systran/faster-whisper-tiny",
+   "description": "Transcription instantanée, précision limitée.",
+   "install": {
+    "type": "whisper",
+    "repo": "Systran/faster-whisper-tiny"
+   },
+   "ui": "stt"
+  },
+  {
+   "id": "whisper-base",
+   "name": "Whisper Base",
+   "family": "Whisper",
+   "author": "OpenAI (conversion SYSTRAN)",
+   "variant": "base CTranslate2",
+   "category": "audio",
+   "engine": "whisper",
+   "tasks": [
+    "transcription",
+    "sous-titres SRT",
+    "multilingue"
+   ],
+   "sizeGB": 0.15,
+   "req": {
+    "ramGB": 1,
+    "vramGB": 1,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "MIT",
+   "url": "https://huggingface.co/Systran/faster-whisper-base",
+   "description": "Rapide, correct en français clair.",
+   "install": {
+    "type": "whisper",
+    "repo": "Systran/faster-whisper-base"
+   },
+   "ui": "stt"
+  },
+  {
+   "id": "whisper-small",
+   "name": "Whisper Small",
+   "family": "Whisper",
+   "author": "OpenAI (conversion SYSTRAN)",
+   "variant": "small CTranslate2",
+   "category": "audio",
+   "engine": "whisper",
+   "tasks": [
+    "transcription",
+    "sous-titres SRT",
+    "multilingue"
+   ],
+   "sizeGB": 0.49,
+   "req": {
+    "ramGB": 2,
+    "vramGB": 2,
+    "cpu": true,
+    "accel": "none"
+   },
+   "license": "MIT",
+   "url": "https://huggingface.co/Systran/faster-whisper-small",
+   "description": "Bon compromis vitesse/précision sur processeur.",
+   "install": {
+    "type": "whisper",
+    "repo": "Systran/faster-whisper-small"
+   },
+   "ui": "stt"
+  },
+  {
+   "id": "whisper-medium",
+   "name": "Whisper Medium",
+   "family": "Whisper",
+   "author": "OpenAI (conversion SYSTRAN)",
+   "variant": "medium CTranslate2",
+   "category": "audio",
+   "engine": "whisper",
+   "tasks": [
+    "transcription",
+    "sous-titres SRT",
+    "multilingue"
+   ],
+   "sizeGB": 1.53,
+   "req": {
+    "ramGB": 4,
+    "vramGB": 3,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "MIT",
+   "url": "https://huggingface.co/Systran/faster-whisper-medium",
+   "description": "Précis, plus lent sur processeur.",
+   "install": {
+    "type": "whisper",
+    "repo": "Systran/faster-whisper-medium"
+   },
+   "ui": "stt"
+  },
+  {
+   "id": "whisper-large-v3",
+   "name": "Whisper Large v3",
+   "family": "Whisper",
+   "author": "OpenAI (conversion SYSTRAN)",
+   "variant": "large-v3 CTranslate2",
+   "category": "audio",
+   "engine": "whisper",
+   "tasks": [
+    "transcription",
+    "sous-titres SRT",
+    "multilingue"
+   ],
+   "sizeGB": 3.09,
+   "req": {
+    "ramGB": 8,
+    "vramGB": 5,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "MIT",
+   "url": "https://huggingface.co/Systran/faster-whisper-large-v3",
+   "description": "La meilleure précision, idéalement avec un GPU NVIDIA.",
+   "install": {
+    "type": "whisper",
+    "repo": "Systran/faster-whisper-large-v3"
+   },
+   "ui": "stt"
+  },
+  {
+   "id": "whisper-distil-large-v3",
+   "name": "Whisper Distil Large v3",
+   "family": "Whisper",
+   "author": "OpenAI (conversion SYSTRAN)",
+   "variant": "distil-large-v3 CTranslate2",
+   "category": "audio",
+   "engine": "whisper",
+   "tasks": [
+    "transcription",
+    "sous-titres SRT",
+    "multilingue"
+   ],
+   "sizeGB": 1.51,
+   "req": {
+    "ramGB": 4,
+    "vramGB": 3,
+    "cpu": true,
+    "accel": "recommended"
+   },
+   "license": "MIT",
+   "url": "https://huggingface.co/Systran/faster-distil-whisper-large-v3",
+   "description": "Presque aussi précis que Large v3, beaucoup plus rapide (meilleur en anglais).",
+   "install": {
+    "type": "whisper",
+    "repo": "Systran/faster-distil-whisper-large-v3"
+   },
+   "ui": "stt"
+  }
+ ],
+ "workflows": {
+  "sd15-txt2img": {
+   "id": "sd15-txt2img",
+   "name": "SD 1.5 : texte vers image",
+   "task": "txt2img",
+   "output": "image",
+   "models": {
+    "ckpt": [
+     "4",
+     "ckpt_name"
+    ]
+   },
+   "fields": [
+    {
+     "key": "prompt",
+     "label": "Prompt",
+     "type": "textarea",
+     "default": "",
+     "targets": [
+      [
+       "6",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "negative",
+     "label": "Prompt négatif",
+     "type": "textarea",
+     "default": "flou, basse qualité, déformé, texte, filigrane",
+     "targets": [
+      [
+       "7",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "width",
+     "label": "Largeur",
+     "type": "number",
+     "default": 512,
+     "min": 256,
+     "max": 2048,
+     "step": 64,
+     "targets": [
+      [
+       "5",
+       "width"
+      ]
+     ]
+    },
+    {
+     "key": "height",
+     "label": "Hauteur",
+     "type": "number",
+     "default": 512,
+     "min": 256,
+     "max": 2048,
+     "step": 64,
+     "targets": [
+      [
+       "5",
+       "height"
+      ]
+     ]
+    },
+    {
+     "key": "steps",
+     "label": "Étapes",
+     "type": "number",
+     "default": 25,
+     "min": 1,
+     "max": 80,
+     "step": 1,
+     "targets": [
+      [
+       "3",
+       "steps"
+      ]
+     ]
+    },
+    {
+     "key": "cfg",
+     "label": "Guidage (CFG)",
+     "type": "number",
+     "default": 7,
+     "min": 1,
+     "max": 20,
+     "step": 0.5,
+     "targets": [
+      [
+       "3",
+       "cfg"
+      ]
+     ]
+    },
+    {
+     "key": "seed",
+     "label": "Graine (-1 = aléatoire)",
+     "type": "seed",
+     "default": -1,
+     "targets": [
+      [
+       "3",
+       "seed"
+      ]
+     ]
+    }
+   ],
+   "graph": {
+    "3": {
+     "class_type": "KSampler",
+     "inputs": {
+      "seed": 0,
+      "steps": 25,
+      "cfg": 7,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1,
+      "model": [
+       "4",
+       0
+      ],
+      "positive": [
+       "6",
+       0
+      ],
+      "negative": [
+       "7",
+       0
+      ],
+      "latent_image": [
+       "5",
+       0
+      ]
+     }
+    },
+    "4": {
+     "class_type": "CheckpointLoaderSimple",
+     "inputs": {
+      "ckpt_name": ""
+     }
+    },
+    "5": {
+     "class_type": "EmptyLatentImage",
+     "inputs": {
+      "width": 512,
+      "height": 512,
+      "batch_size": 1
+     }
+    },
+    "6": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "4",
+       1
+      ]
+     }
+    },
+    "7": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "4",
+       1
+      ]
+     }
+    },
+    "8": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "3",
+       0
+      ],
+      "vae": [
+       "4",
+       2
+      ]
+     }
+    },
+    "9": {
+     "class_type": "SaveImage",
+     "inputs": {
+      "filename_prefix": "LocalForge",
+      "images": [
+       "8",
+       0
+      ]
+     }
+    }
+   }
+  },
+  "sd15-img2img": {
+   "id": "sd15-img2img",
+   "name": "SD 1.5 : image vers image",
+   "task": "img2img",
+   "output": "image",
+   "models": {
+    "ckpt": [
+     "4",
+     "ckpt_name"
+    ]
+   },
+   "fields": [
+    {
+     "key": "image",
+     "label": "Image de départ",
+     "type": "image",
+     "targets": [
+      [
+       "10",
+       "image"
+      ]
+     ]
+    },
+    {
+     "key": "prompt",
+     "label": "Prompt",
+     "type": "textarea",
+     "default": "",
+     "targets": [
+      [
+       "6",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "negative",
+     "label": "Prompt négatif",
+     "type": "textarea",
+     "default": "flou, basse qualité, déformé, texte, filigrane",
+     "targets": [
+      [
+       "7",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "denoise",
+     "label": "Force de transformation",
+     "type": "number",
+     "default": 0.6,
+     "min": 0.05,
+     "max": 1,
+     "step": 0.05,
+     "targets": [
+      [
+       "3",
+       "denoise"
+      ]
+     ]
+    },
+    {
+     "key": "steps",
+     "label": "Étapes",
+     "type": "number",
+     "default": 25,
+     "min": 1,
+     "max": 80,
+     "step": 1,
+     "targets": [
+      [
+       "3",
+       "steps"
+      ]
+     ]
+    },
+    {
+     "key": "cfg",
+     "label": "Guidage (CFG)",
+     "type": "number",
+     "default": 7,
+     "min": 1,
+     "max": 20,
+     "step": 0.5,
+     "targets": [
+      [
+       "3",
+       "cfg"
+      ]
+     ]
+    },
+    {
+     "key": "seed",
+     "label": "Graine (-1 = aléatoire)",
+     "type": "seed",
+     "default": -1,
+     "targets": [
+      [
+       "3",
+       "seed"
+      ]
+     ]
+    }
+   ],
+   "graph": {
+    "3": {
+     "class_type": "KSampler",
+     "inputs": {
+      "seed": 0,
+      "steps": 25,
+      "cfg": 7,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 0.6,
+      "model": [
+       "4",
+       0
+      ],
+      "positive": [
+       "6",
+       0
+      ],
+      "negative": [
+       "7",
+       0
+      ],
+      "latent_image": [
+       "11",
+       0
+      ]
+     }
+    },
+    "4": {
+     "class_type": "CheckpointLoaderSimple",
+     "inputs": {
+      "ckpt_name": ""
+     }
+    },
+    "6": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "4",
+       1
+      ]
+     }
+    },
+    "7": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "4",
+       1
+      ]
+     }
+    },
+    "8": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "3",
+       0
+      ],
+      "vae": [
+       "4",
+       2
+      ]
+     }
+    },
+    "9": {
+     "class_type": "SaveImage",
+     "inputs": {
+      "filename_prefix": "LocalForge",
+      "images": [
+       "8",
+       0
+      ]
+     }
+    },
+    "10": {
+     "class_type": "LoadImage",
+     "inputs": {
+      "image": ""
+     }
+    },
+    "11": {
+     "class_type": "VAEEncode",
+     "inputs": {
+      "pixels": [
+       "12",
+       0
+      ],
+      "vae": [
+       "4",
+       2
+      ]
+     }
+    },
+    "12": {
+     "class_type": "ImageScaleToTotalPixels",
+     "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 0.26,
+      "resolution_steps": 8,
+      "image": [
+       "10",
+       0
+      ]
+     }
+    }
+   }
+  },
+  "sdxl-txt2img": {
+   "id": "sdxl-txt2img",
+   "name": "SDXL : texte vers image",
+   "task": "txt2img",
+   "output": "image",
+   "models": {
+    "ckpt": [
+     "4",
+     "ckpt_name"
+    ]
+   },
+   "fields": [
+    {
+     "key": "prompt",
+     "label": "Prompt",
+     "type": "textarea",
+     "default": "",
+     "targets": [
+      [
+       "6",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "negative",
+     "label": "Prompt négatif",
+     "type": "textarea",
+     "default": "flou, basse qualité, déformé, texte, filigrane",
+     "targets": [
+      [
+       "7",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "width",
+     "label": "Largeur",
+     "type": "number",
+     "default": 1024,
+     "min": 256,
+     "max": 2048,
+     "step": 64,
+     "targets": [
+      [
+       "5",
+       "width"
+      ]
+     ]
+    },
+    {
+     "key": "height",
+     "label": "Hauteur",
+     "type": "number",
+     "default": 1024,
+     "min": 256,
+     "max": 2048,
+     "step": 64,
+     "targets": [
+      [
+       "5",
+       "height"
+      ]
+     ]
+    },
+    {
+     "key": "steps",
+     "label": "Étapes",
+     "type": "number",
+     "default": 25,
+     "min": 1,
+     "max": 80,
+     "step": 1,
+     "targets": [
+      [
+       "3",
+       "steps"
+      ]
+     ]
+    },
+    {
+     "key": "cfg",
+     "label": "Guidage (CFG)",
+     "type": "number",
+     "default": 7,
+     "min": 1,
+     "max": 20,
+     "step": 0.5,
+     "targets": [
+      [
+       "3",
+       "cfg"
+      ]
+     ]
+    },
+    {
+     "key": "seed",
+     "label": "Graine (-1 = aléatoire)",
+     "type": "seed",
+     "default": -1,
+     "targets": [
+      [
+       "3",
+       "seed"
+      ]
+     ]
+    }
+   ],
+   "graph": {
+    "3": {
+     "class_type": "KSampler",
+     "inputs": {
+      "seed": 0,
+      "steps": 25,
+      "cfg": 7,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1,
+      "model": [
+       "4",
+       0
+      ],
+      "positive": [
+       "6",
+       0
+      ],
+      "negative": [
+       "7",
+       0
+      ],
+      "latent_image": [
+       "5",
+       0
+      ]
+     }
+    },
+    "4": {
+     "class_type": "CheckpointLoaderSimple",
+     "inputs": {
+      "ckpt_name": ""
+     }
+    },
+    "5": {
+     "class_type": "EmptyLatentImage",
+     "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+     }
+    },
+    "6": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "4",
+       1
+      ]
+     }
+    },
+    "7": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "4",
+       1
+      ]
+     }
+    },
+    "8": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "3",
+       0
+      ],
+      "vae": [
+       "4",
+       2
+      ]
+     }
+    },
+    "9": {
+     "class_type": "SaveImage",
+     "inputs": {
+      "filename_prefix": "LocalForge",
+      "images": [
+       "8",
+       0
+      ]
+     }
+    }
+   }
+  },
+  "sdxl-img2img": {
+   "id": "sdxl-img2img",
+   "name": "SDXL : image vers image",
+   "task": "img2img",
+   "output": "image",
+   "models": {
+    "ckpt": [
+     "4",
+     "ckpt_name"
+    ]
+   },
+   "fields": [
+    {
+     "key": "image",
+     "label": "Image de départ",
+     "type": "image",
+     "targets": [
+      [
+       "10",
+       "image"
+      ]
+     ]
+    },
+    {
+     "key": "prompt",
+     "label": "Prompt",
+     "type": "textarea",
+     "default": "",
+     "targets": [
+      [
+       "6",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "negative",
+     "label": "Prompt négatif",
+     "type": "textarea",
+     "default": "flou, basse qualité, déformé, texte, filigrane",
+     "targets": [
+      [
+       "7",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "denoise",
+     "label": "Force de transformation",
+     "type": "number",
+     "default": 0.6,
+     "min": 0.05,
+     "max": 1,
+     "step": 0.05,
+     "targets": [
+      [
+       "3",
+       "denoise"
+      ]
+     ]
+    },
+    {
+     "key": "steps",
+     "label": "Étapes",
+     "type": "number",
+     "default": 25,
+     "min": 1,
+     "max": 80,
+     "step": 1,
+     "targets": [
+      [
+       "3",
+       "steps"
+      ]
+     ]
+    },
+    {
+     "key": "cfg",
+     "label": "Guidage (CFG)",
+     "type": "number",
+     "default": 7,
+     "min": 1,
+     "max": 20,
+     "step": 0.5,
+     "targets": [
+      [
+       "3",
+       "cfg"
+      ]
+     ]
+    },
+    {
+     "key": "seed",
+     "label": "Graine (-1 = aléatoire)",
+     "type": "seed",
+     "default": -1,
+     "targets": [
+      [
+       "3",
+       "seed"
+      ]
+     ]
+    }
+   ],
+   "graph": {
+    "3": {
+     "class_type": "KSampler",
+     "inputs": {
+      "seed": 0,
+      "steps": 25,
+      "cfg": 7,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 0.6,
+      "model": [
+       "4",
+       0
+      ],
+      "positive": [
+       "6",
+       0
+      ],
+      "negative": [
+       "7",
+       0
+      ],
+      "latent_image": [
+       "11",
+       0
+      ]
+     }
+    },
+    "4": {
+     "class_type": "CheckpointLoaderSimple",
+     "inputs": {
+      "ckpt_name": ""
+     }
+    },
+    "6": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "4",
+       1
+      ]
+     }
+    },
+    "7": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "4",
+       1
+      ]
+     }
+    },
+    "8": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "3",
+       0
+      ],
+      "vae": [
+       "4",
+       2
+      ]
+     }
+    },
+    "9": {
+     "class_type": "SaveImage",
+     "inputs": {
+      "filename_prefix": "LocalForge",
+      "images": [
+       "8",
+       0
+      ]
+     }
+    },
+    "10": {
+     "class_type": "LoadImage",
+     "inputs": {
+      "image": ""
+     }
+    },
+    "11": {
+     "class_type": "VAEEncode",
+     "inputs": {
+      "pixels": [
+       "12",
+       0
+      ],
+      "vae": [
+       "4",
+       2
+      ]
+     }
+    },
+    "12": {
+     "class_type": "ImageScaleToTotalPixels",
+     "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 1,
+      "resolution_steps": 8,
+      "image": [
+       "10",
+       0
+      ]
+     }
+    }
+   }
+  },
+  "sdxl-turbo-txt2img": {
+   "id": "sdxl-turbo-txt2img",
+   "name": "SDXL Turbo : image instantanée",
+   "task": "txt2img",
+   "output": "image",
+   "models": {
+    "ckpt": [
+     "4",
+     "ckpt_name"
+    ]
+   },
+   "fields": [
+    {
+     "key": "prompt",
+     "label": "Prompt",
+     "type": "textarea",
+     "default": "",
+     "targets": [
+      [
+       "6",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "width",
+     "label": "Largeur",
+     "type": "number",
+     "default": 512,
+     "min": 256,
+     "max": 2048,
+     "step": 64,
+     "targets": [
+      [
+       "5",
+       "width"
+      ]
+     ]
+    },
+    {
+     "key": "height",
+     "label": "Hauteur",
+     "type": "number",
+     "default": 512,
+     "min": 256,
+     "max": 2048,
+     "step": 64,
+     "targets": [
+      [
+       "5",
+       "height"
+      ]
+     ]
+    },
+    {
+     "key": "steps",
+     "label": "Étapes",
+     "type": "number",
+     "default": 1,
+     "min": 1,
+     "max": 80,
+     "step": 1,
+     "targets": [
+      [
+       "3",
+       "steps"
+      ]
+     ]
+    },
+    {
+     "key": "cfg",
+     "label": "Guidage (CFG)",
+     "type": "number",
+     "default": 1,
+     "min": 1,
+     "max": 20,
+     "step": 0.5,
+     "targets": [
+      [
+       "3",
+       "cfg"
+      ]
+     ]
+    },
+    {
+     "key": "seed",
+     "label": "Graine (-1 = aléatoire)",
+     "type": "seed",
+     "default": -1,
+     "targets": [
+      [
+       "3",
+       "seed"
+      ]
+     ]
+    }
+   ],
+   "graph": {
+    "3": {
+     "class_type": "KSampler",
+     "inputs": {
+      "seed": 0,
+      "steps": 1,
+      "cfg": 1,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "denoise": 1,
+      "model": [
+       "4",
+       0
+      ],
+      "positive": [
+       "6",
+       0
+      ],
+      "negative": [
+       "7",
+       0
+      ],
+      "latent_image": [
+       "5",
+       0
+      ]
+     }
+    },
+    "4": {
+     "class_type": "CheckpointLoaderSimple",
+     "inputs": {
+      "ckpt_name": ""
+     }
+    },
+    "5": {
+     "class_type": "EmptyLatentImage",
+     "inputs": {
+      "width": 512,
+      "height": 512,
+      "batch_size": 1
+     }
+    },
+    "6": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "4",
+       1
+      ]
+     }
+    },
+    "7": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "4",
+       1
+      ]
+     }
+    },
+    "8": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "3",
+       0
+      ],
+      "vae": [
+       "4",
+       2
+      ]
+     }
+    },
+    "9": {
+     "class_type": "SaveImage",
+     "inputs": {
+      "filename_prefix": "LocalForge",
+      "images": [
+       "8",
+       0
+      ]
+     }
+    }
+   }
+  },
+  "sdxl-lightning-txt2img": {
+   "id": "sdxl-lightning-txt2img",
+   "name": "SDXL Lightning : 4 étapes",
+   "task": "txt2img",
+   "output": "image",
+   "models": {
+    "ckpt": [
+     "4",
+     "ckpt_name"
+    ]
+   },
+   "fields": [
+    {
+     "key": "prompt",
+     "label": "Prompt",
+     "type": "textarea",
+     "default": "",
+     "targets": [
+      [
+       "6",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "width",
+     "label": "Largeur",
+     "type": "number",
+     "default": 1024,
+     "min": 256,
+     "max": 2048,
+     "step": 64,
+     "targets": [
+      [
+       "5",
+       "width"
+      ]
+     ]
+    },
+    {
+     "key": "height",
+     "label": "Hauteur",
+     "type": "number",
+     "default": 1024,
+     "min": 256,
+     "max": 2048,
+     "step": 64,
+     "targets": [
+      [
+       "5",
+       "height"
+      ]
+     ]
+    },
+    {
+     "key": "steps",
+     "label": "Étapes",
+     "type": "number",
+     "default": 4,
+     "min": 1,
+     "max": 80,
+     "step": 1,
+     "targets": [
+      [
+       "3",
+       "steps"
+      ]
+     ]
+    },
+    {
+     "key": "cfg",
+     "label": "Guidage (CFG)",
+     "type": "number",
+     "default": 1,
+     "min": 1,
+     "max": 20,
+     "step": 0.5,
+     "targets": [
+      [
+       "3",
+       "cfg"
+      ]
+     ]
+    },
+    {
+     "key": "seed",
+     "label": "Graine (-1 = aléatoire)",
+     "type": "seed",
+     "default": -1,
+     "targets": [
+      [
+       "3",
+       "seed"
+      ]
+     ]
+    }
+   ],
+   "graph": {
+    "3": {
+     "class_type": "KSampler",
+     "inputs": {
+      "seed": 0,
+      "steps": 4,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "sgm_uniform",
+      "denoise": 1,
+      "model": [
+       "4",
+       0
+      ],
+      "positive": [
+       "6",
+       0
+      ],
+      "negative": [
+       "7",
+       0
+      ],
+      "latent_image": [
+       "5",
+       0
+      ]
+     }
+    },
+    "4": {
+     "class_type": "CheckpointLoaderSimple",
+     "inputs": {
+      "ckpt_name": ""
+     }
+    },
+    "5": {
+     "class_type": "EmptyLatentImage",
+     "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+     }
+    },
+    "6": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "4",
+       1
+      ]
+     }
+    },
+    "7": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "4",
+       1
+      ]
+     }
+    },
+    "8": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "3",
+       0
+      ],
+      "vae": [
+       "4",
+       2
+      ]
+     }
+    },
+    "9": {
+     "class_type": "SaveImage",
+     "inputs": {
+      "filename_prefix": "LocalForge",
+      "images": [
+       "8",
+       0
+      ]
+     }
+    }
+   }
+  },
+  "flux-schnell-txt2img": {
+   "id": "flux-schnell-txt2img",
+   "name": "FLUX schnell : texte vers image",
+   "task": "txt2img",
+   "output": "image",
+   "models": {
+    "ckpt": [
+     "4",
+     "ckpt_name"
+    ]
+   },
+   "fields": [
+    {
+     "key": "prompt",
+     "label": "Prompt",
+     "type": "textarea",
+     "default": "",
+     "targets": [
+      [
+       "6",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "width",
+     "label": "Largeur",
+     "type": "number",
+     "default": 1024,
+     "min": 256,
+     "max": 2048,
+     "step": 64,
+     "targets": [
+      [
+       "5",
+       "width"
+      ]
+     ]
+    },
+    {
+     "key": "height",
+     "label": "Hauteur",
+     "type": "number",
+     "default": 1024,
+     "min": 256,
+     "max": 2048,
+     "step": 64,
+     "targets": [
+      [
+       "5",
+       "height"
+      ]
+     ]
+    },
+    {
+     "key": "steps",
+     "label": "Étapes",
+     "type": "number",
+     "default": 4,
+     "min": 1,
+     "max": 80,
+     "step": 1,
+     "targets": [
+      [
+       "3",
+       "steps"
+      ]
+     ]
+    },
+    {
+     "key": "cfg",
+     "label": "Guidage (CFG)",
+     "type": "number",
+     "default": 1,
+     "min": 1,
+     "max": 20,
+     "step": 0.5,
+     "targets": [
+      [
+       "3",
+       "cfg"
+      ]
+     ]
+    },
+    {
+     "key": "seed",
+     "label": "Graine (-1 = aléatoire)",
+     "type": "seed",
+     "default": -1,
+     "targets": [
+      [
+       "3",
+       "seed"
+      ]
+     ]
+    }
+   ],
+   "graph": {
+    "3": {
+     "class_type": "KSampler",
+     "inputs": {
+      "seed": 0,
+      "steps": 4,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+       "4",
+       0
+      ],
+      "positive": [
+       "6",
+       0
+      ],
+      "negative": [
+       "7",
+       0
+      ],
+      "latent_image": [
+       "5",
+       0
+      ]
+     }
+    },
+    "4": {
+     "class_type": "CheckpointLoaderSimple",
+     "inputs": {
+      "ckpt_name": ""
+     }
+    },
+    "5": {
+     "class_type": "EmptySD3LatentImage",
+     "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+     }
+    },
+    "6": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "4",
+       1
+      ]
+     }
+    },
+    "7": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "4",
+       1
+      ]
+     }
+    },
+    "8": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "3",
+       0
+      ],
+      "vae": [
+       "4",
+       2
+      ]
+     }
+    },
+    "9": {
+     "class_type": "SaveImage",
+     "inputs": {
+      "filename_prefix": "LocalForge",
+      "images": [
+       "8",
+       0
+      ]
+     }
+    }
+   }
+  },
+  "flux-dev-txt2img": {
+   "id": "flux-dev-txt2img",
+   "name": "FLUX dev : texte vers image",
+   "task": "txt2img",
+   "output": "image",
+   "models": {
+    "ckpt": [
+     "4",
+     "ckpt_name"
+    ]
+   },
+   "fields": [
+    {
+     "key": "prompt",
+     "label": "Prompt",
+     "type": "textarea",
+     "default": "",
+     "targets": [
+      [
+       "6",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "width",
+     "label": "Largeur",
+     "type": "number",
+     "default": 1024,
+     "min": 256,
+     "max": 2048,
+     "step": 64,
+     "targets": [
+      [
+       "5",
+       "width"
+      ]
+     ]
+    },
+    {
+     "key": "height",
+     "label": "Hauteur",
+     "type": "number",
+     "default": 1024,
+     "min": 256,
+     "max": 2048,
+     "step": 64,
+     "targets": [
+      [
+       "5",
+       "height"
+      ]
+     ]
+    },
+    {
+     "key": "steps",
+     "label": "Étapes",
+     "type": "number",
+     "default": 20,
+     "min": 1,
+     "max": 80,
+     "step": 1,
+     "targets": [
+      [
+       "3",
+       "steps"
+      ]
+     ]
+    },
+    {
+     "key": "cfg",
+     "label": "Guidage (CFG)",
+     "type": "number",
+     "default": 1,
+     "min": 1,
+     "max": 20,
+     "step": 0.5,
+     "targets": [
+      [
+       "3",
+       "cfg"
+      ]
+     ]
+    },
+    {
+     "key": "seed",
+     "label": "Graine (-1 = aléatoire)",
+     "type": "seed",
+     "default": -1,
+     "targets": [
+      [
+       "3",
+       "seed"
+      ]
+     ]
+    },
+    {
+     "key": "guidance",
+     "label": "Guidage FLUX",
+     "type": "number",
+     "default": 3.5,
+     "min": 1,
+     "max": 10,
+     "step": 0.5,
+     "targets": [
+      [
+       "10",
+       "guidance"
+      ]
+     ]
+    }
+   ],
+   "graph": {
+    "3": {
+     "class_type": "KSampler",
+     "inputs": {
+      "seed": 0,
+      "steps": 20,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+       "4",
+       0
+      ],
+      "positive": [
+       "10",
+       0
+      ],
+      "negative": [
+       "7",
+       0
+      ],
+      "latent_image": [
+       "5",
+       0
+      ]
+     }
+    },
+    "4": {
+     "class_type": "CheckpointLoaderSimple",
+     "inputs": {
+      "ckpt_name": ""
+     }
+    },
+    "5": {
+     "class_type": "EmptySD3LatentImage",
+     "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+     }
+    },
+    "6": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "4",
+       1
+      ]
+     }
+    },
+    "7": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "4",
+       1
+      ]
+     }
+    },
+    "8": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "3",
+       0
+      ],
+      "vae": [
+       "4",
+       2
+      ]
+     }
+    },
+    "9": {
+     "class_type": "SaveImage",
+     "inputs": {
+      "filename_prefix": "LocalForge",
+      "images": [
+       "8",
+       0
+      ]
+     }
+    },
+    "10": {
+     "class_type": "FluxGuidance",
+     "inputs": {
+      "guidance": 3.5,
+      "conditioning": [
+       "6",
+       0
+      ]
+     }
+    }
+   }
+  },
+  "ltxv-t2v": {
+   "id": "ltxv-t2v",
+   "name": "LTX-Video : texte vers vidéo",
+   "task": "txt2vid",
+   "output": "video",
+   "models": {
+    "ckpt": [
+     "44",
+     "ckpt_name"
+    ],
+    "t5": [
+     "38",
+     "clip_name"
+    ]
+   },
+   "fields": [
+    {
+     "key": "prompt",
+     "label": "Prompt",
+     "type": "textarea",
+     "default": "",
+     "targets": [
+      [
+       "6",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "negative",
+     "label": "Prompt négatif",
+     "type": "textarea",
+     "default": "image floue, déformée, statique, basse qualité, artefacts, texte",
+     "targets": [
+      [
+       "7",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "width",
+     "label": "Largeur",
+     "type": "number",
+     "default": 768,
+     "min": 256,
+     "max": 1280,
+     "step": 32,
+     "targets": [
+      [
+       "70",
+       "width"
+      ]
+     ]
+    },
+    {
+     "key": "height",
+     "label": "Hauteur",
+     "type": "number",
+     "default": 512,
+     "min": 256,
+     "max": 1280,
+     "step": 32,
+     "targets": [
+      [
+       "70",
+       "height"
+      ]
+     ]
+    },
+    {
+     "key": "frames",
+     "label": "Images (8n+1)",
+     "type": "number",
+     "default": 97,
+     "min": 9,
+     "max": 257,
+     "step": 8,
+     "targets": [
+      [
+       "70",
+       "length"
+      ]
+     ]
+    },
+    {
+     "key": "steps",
+     "label": "Étapes",
+     "type": "number",
+     "default": 30,
+     "min": 4,
+     "max": 60,
+     "step": 1,
+     "targets": [
+      [
+       "71",
+       "steps"
+      ]
+     ]
+    },
+    {
+     "key": "cfg",
+     "label": "Guidage (CFG)",
+     "type": "number",
+     "default": 3,
+     "min": 1,
+     "max": 10,
+     "step": 0.5,
+     "targets": [
+      [
+       "72",
+       "cfg"
+      ]
+     ]
+    },
+    {
+     "key": "seed",
+     "label": "Graine (-1 = aléatoire)",
+     "type": "seed",
+     "default": -1,
+     "targets": [
+      [
+       "72",
+       "noise_seed"
+      ]
+     ]
+    }
+   ],
+   "graph": {
+    "6": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "38",
+       0
+      ]
+     }
+    },
+    "7": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "38",
+       0
+      ]
+     }
+    },
+    "8": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "72",
+       0
+      ],
+      "vae": [
+       "44",
+       2
+      ]
+     }
+    },
+    "38": {
+     "class_type": "CLIPLoader",
+     "inputs": {
+      "clip_name": "",
+      "type": "ltxv",
+      "device": "default"
+     }
+    },
+    "44": {
+     "class_type": "CheckpointLoaderSimple",
+     "inputs": {
+      "ckpt_name": ""
+     }
+    },
+    "69": {
+     "class_type": "LTXVConditioning",
+     "inputs": {
+      "positive": [
+       "6",
+       0
+      ],
+      "negative": [
+       "7",
+       0
+      ],
+      "frame_rate": 24
+     }
+    },
+    "70": {
+     "class_type": "EmptyLTXVLatentVideo",
+     "inputs": {
+      "width": 768,
+      "height": 512,
+      "length": 97,
+      "batch_size": 1
+     }
+    },
+    "71": {
+     "class_type": "LTXVScheduler",
+     "inputs": {
+      "steps": 30,
+      "max_shift": 2.05,
+      "base_shift": 0.95,
+      "stretch": true,
+      "terminal": 0.1,
+      "latent": [
+       "70",
+       0
+      ]
+     }
+    },
+    "72": {
+     "class_type": "SamplerCustom",
+     "inputs": {
+      "model": [
+       "44",
+       0
+      ],
+      "add_noise": true,
+      "noise_seed": 0,
+      "cfg": 3,
+      "positive": [
+       "69",
+       0
+      ],
+      "negative": [
+       "69",
+       1
+      ],
+      "sampler": [
+       "73",
+       0
+      ],
+      "sigmas": [
+       "71",
+       0
+      ],
+      "latent_image": [
+       "70",
+       0
+      ]
+     }
+    },
+    "73": {
+     "class_type": "KSamplerSelect",
+     "inputs": {
+      "sampler_name": "euler"
+     }
+    },
+    "90": {
+     "class_type": "CreateVideo",
+     "inputs": {
+      "images": [
+       "8",
+       0
+      ],
+      "fps": 24
+     }
+    },
+    "91": {
+     "class_type": "SaveVideo",
+     "inputs": {
+      "video": [
+       "90",
+       0
+      ],
+      "filename_prefix": "video/LocalForge",
+      "format": "mp4",
+      "codec": "h264"
+     }
+    }
+   }
+  },
+  "ltxv-i2v": {
+   "id": "ltxv-i2v",
+   "name": "LTX-Video : animer une image",
+   "task": "img2vid",
+   "output": "video",
+   "models": {
+    "ckpt": [
+     "44",
+     "ckpt_name"
+    ],
+    "t5": [
+     "38",
+     "clip_name"
+    ]
+   },
+   "fields": [
+    {
+     "key": "image",
+     "label": "Image de départ",
+     "type": "image",
+     "targets": [
+      [
+       "78",
+       "image"
+      ]
+     ]
+    },
+    {
+     "key": "prompt",
+     "label": "Prompt",
+     "type": "textarea",
+     "default": "",
+     "targets": [
+      [
+       "6",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "negative",
+     "label": "Prompt négatif",
+     "type": "textarea",
+     "default": "image floue, déformée, statique, basse qualité, artefacts, texte",
+     "targets": [
+      [
+       "7",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "width",
+     "label": "Largeur",
+     "type": "number",
+     "default": 768,
+     "min": 256,
+     "max": 1280,
+     "step": 32,
+     "targets": [
+      [
+       "77",
+       "width"
+      ]
+     ]
+    },
+    {
+     "key": "height",
+     "label": "Hauteur",
+     "type": "number",
+     "default": 512,
+     "min": 256,
+     "max": 1280,
+     "step": 32,
+     "targets": [
+      [
+       "77",
+       "height"
+      ]
+     ]
+    },
+    {
+     "key": "frames",
+     "label": "Images (8n+1)",
+     "type": "number",
+     "default": 97,
+     "min": 9,
+     "max": 257,
+     "step": 8,
+     "targets": [
+      [
+       "77",
+       "length"
+      ]
+     ]
+    },
+    {
+     "key": "steps",
+     "label": "Étapes",
+     "type": "number",
+     "default": 30,
+     "min": 4,
+     "max": 60,
+     "step": 1,
+     "targets": [
+      [
+       "71",
+       "steps"
+      ]
+     ]
+    },
+    {
+     "key": "cfg",
+     "label": "Guidage (CFG)",
+     "type": "number",
+     "default": 3,
+     "min": 1,
+     "max": 10,
+     "step": 0.5,
+     "targets": [
+      [
+       "72",
+       "cfg"
+      ]
+     ]
+    },
+    {
+     "key": "seed",
+     "label": "Graine (-1 = aléatoire)",
+     "type": "seed",
+     "default": -1,
+     "targets": [
+      [
+       "72",
+       "noise_seed"
+      ]
+     ]
+    }
+   ],
+   "graph": {
+    "6": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "38",
+       0
+      ]
+     }
+    },
+    "7": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "38",
+       0
+      ]
+     }
+    },
+    "8": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "72",
+       0
+      ],
+      "vae": [
+       "44",
+       2
+      ]
+     }
+    },
+    "38": {
+     "class_type": "CLIPLoader",
+     "inputs": {
+      "clip_name": "",
+      "type": "ltxv",
+      "device": "default"
+     }
+    },
+    "44": {
+     "class_type": "CheckpointLoaderSimple",
+     "inputs": {
+      "ckpt_name": ""
+     }
+    },
+    "69": {
+     "class_type": "LTXVConditioning",
+     "inputs": {
+      "positive": [
+       "77",
+       0
+      ],
+      "negative": [
+       "77",
+       1
+      ],
+      "frame_rate": 24
+     }
+    },
+    "71": {
+     "class_type": "LTXVScheduler",
+     "inputs": {
+      "steps": 30,
+      "max_shift": 2.05,
+      "base_shift": 0.95,
+      "stretch": true,
+      "terminal": 0.1,
+      "latent": [
+       "77",
+       2
+      ]
+     }
+    },
+    "72": {
+     "class_type": "SamplerCustom",
+     "inputs": {
+      "model": [
+       "44",
+       0
+      ],
+      "add_noise": true,
+      "noise_seed": 0,
+      "cfg": 3,
+      "positive": [
+       "69",
+       0
+      ],
+      "negative": [
+       "69",
+       1
+      ],
+      "sampler": [
+       "73",
+       0
+      ],
+      "sigmas": [
+       "71",
+       0
+      ],
+      "latent_image": [
+       "77",
+       2
+      ]
+     }
+    },
+    "73": {
+     "class_type": "KSamplerSelect",
+     "inputs": {
+      "sampler_name": "euler"
+     }
+    },
+    "77": {
+     "class_type": "LTXVImgToVideo",
+     "inputs": {
+      "positive": [
+       "6",
+       0
+      ],
+      "negative": [
+       "7",
+       0
+      ],
+      "vae": [
+       "44",
+       2
+      ],
+      "image": [
+       "78",
+       0
+      ],
+      "width": 768,
+      "height": 512,
+      "length": 97,
+      "batch_size": 1,
+      "strength": 1
+     }
+    },
+    "78": {
+     "class_type": "LoadImage",
+     "inputs": {
+      "image": ""
+     }
+    },
+    "90": {
+     "class_type": "CreateVideo",
+     "inputs": {
+      "images": [
+       "8",
+       0
+      ],
+      "fps": 24
+     }
+    },
+    "91": {
+     "class_type": "SaveVideo",
+     "inputs": {
+      "video": [
+       "90",
+       0
+      ],
+      "filename_prefix": "video/LocalForge",
+      "format": "mp4",
+      "codec": "h264"
+     }
+    }
+   }
+  },
+  "wan21-t2v": {
+   "id": "wan21-t2v",
+   "name": "Wan 2.1 : texte vers vidéo",
+   "task": "txt2vid",
+   "output": "video",
+   "models": {
+    "unet": [
+     "37",
+     "unet_name"
+    ],
+    "umt5": [
+     "38",
+     "clip_name"
+    ],
+    "vae": [
+     "39",
+     "vae_name"
+    ]
+   },
+   "fields": [
+    {
+     "key": "prompt",
+     "label": "Prompt",
+     "type": "textarea",
+     "default": "",
+     "targets": [
+      [
+       "6",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "negative",
+     "label": "Prompt négatif",
+     "type": "textarea",
+     "default": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
+     "targets": [
+      [
+       "7",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "width",
+     "label": "Largeur",
+     "type": "number",
+     "default": 832,
+     "min": 256,
+     "max": 1280,
+     "step": 16,
+     "targets": [
+      [
+       "40",
+       "width"
+      ]
+     ]
+    },
+    {
+     "key": "height",
+     "label": "Hauteur",
+     "type": "number",
+     "default": 480,
+     "min": 256,
+     "max": 1280,
+     "step": 16,
+     "targets": [
+      [
+       "40",
+       "height"
+      ]
+     ]
+    },
+    {
+     "key": "frames",
+     "label": "Images (4n+1)",
+     "type": "number",
+     "default": 33,
+     "min": 5,
+     "max": 81,
+     "step": 4,
+     "targets": [
+      [
+       "40",
+       "length"
+      ]
+     ]
+    },
+    {
+     "key": "steps",
+     "label": "Étapes",
+     "type": "number",
+     "default": 30,
+     "min": 4,
+     "max": 60,
+     "step": 1,
+     "targets": [
+      [
+       "3",
+       "steps"
+      ]
+     ]
+    },
+    {
+     "key": "cfg",
+     "label": "Guidage (CFG)",
+     "type": "number",
+     "default": 6,
+     "min": 1,
+     "max": 12,
+     "step": 0.5,
+     "targets": [
+      [
+       "3",
+       "cfg"
+      ]
+     ]
+    },
+    {
+     "key": "seed",
+     "label": "Graine (-1 = aléatoire)",
+     "type": "seed",
+     "default": -1,
+     "targets": [
+      [
+       "3",
+       "seed"
+      ]
+     ]
+    }
+   ],
+   "graph": {
+    "3": {
+     "class_type": "KSampler",
+     "inputs": {
+      "seed": 0,
+      "steps": 30,
+      "cfg": 6,
+      "sampler_name": "uni_pc",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+       "48",
+       0
+      ],
+      "positive": [
+       "6",
+       0
+      ],
+      "negative": [
+       "7",
+       0
+      ],
+      "latent_image": [
+       "40",
+       0
+      ]
+     }
+    },
+    "6": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "38",
+       0
+      ]
+     }
+    },
+    "7": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "38",
+       0
+      ]
+     }
+    },
+    "8": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "3",
+       0
+      ],
+      "vae": [
+       "39",
+       0
+      ]
+     }
+    },
+    "37": {
+     "class_type": "UNETLoader",
+     "inputs": {
+      "unet_name": "",
+      "weight_dtype": "default"
+     }
+    },
+    "38": {
+     "class_type": "CLIPLoader",
+     "inputs": {
+      "clip_name": "",
+      "type": "wan",
+      "device": "default"
+     }
+    },
+    "39": {
+     "class_type": "VAELoader",
+     "inputs": {
+      "vae_name": ""
+     }
+    },
+    "40": {
+     "class_type": "EmptyHunyuanLatentVideo",
+     "inputs": {
+      "width": 832,
+      "height": 480,
+      "length": 33,
+      "batch_size": 1
+     }
+    },
+    "48": {
+     "class_type": "ModelSamplingSD3",
+     "inputs": {
+      "shift": 8,
+      "model": [
+       "37",
+       0
+      ]
+     }
+    },
+    "90": {
+     "class_type": "CreateVideo",
+     "inputs": {
+      "images": [
+       "8",
+       0
+      ],
+      "fps": 16
+     }
+    },
+    "91": {
+     "class_type": "SaveVideo",
+     "inputs": {
+      "video": [
+       "90",
+       0
+      ],
+      "filename_prefix": "video/LocalForge",
+      "format": "mp4",
+      "codec": "h264"
+     }
+    }
+   }
+  },
+  "wan21-i2v": {
+   "id": "wan21-i2v",
+   "name": "Wan 2.1 : animer une image",
+   "task": "img2vid",
+   "output": "video",
+   "models": {
+    "unet": [
+     "37",
+     "unet_name"
+    ],
+    "umt5": [
+     "38",
+     "clip_name"
+    ],
+    "vae": [
+     "39",
+     "vae_name"
+    ],
+    "clipvision": [
+     "49",
+     "clip_name"
+    ]
+   },
+   "fields": [
+    {
+     "key": "image",
+     "label": "Image de départ",
+     "type": "image",
+     "targets": [
+      [
+       "52",
+       "image"
+      ]
+     ]
+    },
+    {
+     "key": "prompt",
+     "label": "Prompt",
+     "type": "textarea",
+     "default": "",
+     "targets": [
+      [
+       "6",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "negative",
+     "label": "Prompt négatif",
+     "type": "textarea",
+     "default": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
+     "targets": [
+      [
+       "7",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "width",
+     "label": "Largeur",
+     "type": "number",
+     "default": 832,
+     "min": 256,
+     "max": 1280,
+     "step": 16,
+     "targets": [
+      [
+       "50",
+       "width"
+      ]
+     ]
+    },
+    {
+     "key": "height",
+     "label": "Hauteur",
+     "type": "number",
+     "default": 480,
+     "min": 256,
+     "max": 1280,
+     "step": 16,
+     "targets": [
+      [
+       "50",
+       "height"
+      ]
+     ]
+    },
+    {
+     "key": "frames",
+     "label": "Images (4n+1)",
+     "type": "number",
+     "default": 33,
+     "min": 5,
+     "max": 81,
+     "step": 4,
+     "targets": [
+      [
+       "50",
+       "length"
+      ]
+     ]
+    },
+    {
+     "key": "steps",
+     "label": "Étapes",
+     "type": "number",
+     "default": 20,
+     "min": 4,
+     "max": 60,
+     "step": 1,
+     "targets": [
+      [
+       "3",
+       "steps"
+      ]
+     ]
+    },
+    {
+     "key": "cfg",
+     "label": "Guidage (CFG)",
+     "type": "number",
+     "default": 6,
+     "min": 1,
+     "max": 12,
+     "step": 0.5,
+     "targets": [
+      [
+       "3",
+       "cfg"
+      ]
+     ]
+    },
+    {
+     "key": "seed",
+     "label": "Graine (-1 = aléatoire)",
+     "type": "seed",
+     "default": -1,
+     "targets": [
+      [
+       "3",
+       "seed"
+      ]
+     ]
+    }
+   ],
+   "graph": {
+    "3": {
+     "class_type": "KSampler",
+     "inputs": {
+      "seed": 0,
+      "steps": 20,
+      "cfg": 6,
+      "sampler_name": "uni_pc",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+       "48",
+       0
+      ],
+      "positive": [
+       "50",
+       0
+      ],
+      "negative": [
+       "50",
+       1
+      ],
+      "latent_image": [
+       "50",
+       2
+      ]
+     }
+    },
+    "6": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "38",
+       0
+      ]
+     }
+    },
+    "7": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "38",
+       0
+      ]
+     }
+    },
+    "8": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "3",
+       0
+      ],
+      "vae": [
+       "39",
+       0
+      ]
+     }
+    },
+    "37": {
+     "class_type": "UNETLoader",
+     "inputs": {
+      "unet_name": "",
+      "weight_dtype": "default"
+     }
+    },
+    "38": {
+     "class_type": "CLIPLoader",
+     "inputs": {
+      "clip_name": "",
+      "type": "wan",
+      "device": "default"
+     }
+    },
+    "39": {
+     "class_type": "VAELoader",
+     "inputs": {
+      "vae_name": ""
+     }
+    },
+    "48": {
+     "class_type": "ModelSamplingSD3",
+     "inputs": {
+      "shift": 8,
+      "model": [
+       "37",
+       0
+      ]
+     }
+    },
+    "49": {
+     "class_type": "CLIPVisionLoader",
+     "inputs": {
+      "clip_name": ""
+     }
+    },
+    "50": {
+     "class_type": "WanImageToVideo",
+     "inputs": {
+      "positive": [
+       "6",
+       0
+      ],
+      "negative": [
+       "7",
+       0
+      ],
+      "vae": [
+       "39",
+       0
+      ],
+      "clip_vision_output": [
+       "51",
+       0
+      ],
+      "start_image": [
+       "52",
+       0
+      ],
+      "width": 832,
+      "height": 480,
+      "length": 33,
+      "batch_size": 1
+     }
+    },
+    "51": {
+     "class_type": "CLIPVisionEncode",
+     "inputs": {
+      "clip_vision": [
+       "49",
+       0
+      ],
+      "image": [
+       "52",
+       0
+      ],
+      "crop": "none"
+     }
+    },
+    "52": {
+     "class_type": "LoadImage",
+     "inputs": {
+      "image": ""
+     }
+    },
+    "90": {
+     "class_type": "CreateVideo",
+     "inputs": {
+      "images": [
+       "8",
+       0
+      ],
+      "fps": 16
+     }
+    },
+    "91": {
+     "class_type": "SaveVideo",
+     "inputs": {
+      "video": [
+       "90",
+       0
+      ],
+      "filename_prefix": "video/LocalForge",
+      "format": "mp4",
+      "codec": "h264"
+     }
+    }
+   }
+  },
+  "wan22-ti2v": {
+   "id": "wan22-ti2v",
+   "name": "Wan 2.2 : texte ou image vers vidéo",
+   "task": "txt2vid",
+   "output": "video",
+   "models": {
+    "unet": [
+     "37",
+     "unet_name"
+    ],
+    "umt5": [
+     "38",
+     "clip_name"
+    ],
+    "vae": [
+     "39",
+     "vae_name"
+    ]
+   },
+   "fields": [
+    {
+     "key": "image",
+     "label": "Image de départ (facultative)",
+     "type": "image",
+     "targets": [
+      [
+       "56",
+       "image"
+      ]
+     ],
+     "optional": true,
+     "removeIfEmpty": [
+      "56"
+     ],
+     "unlink": [
+      [
+       "55",
+       "start_image"
+      ]
+     ]
+    },
+    {
+     "key": "prompt",
+     "label": "Prompt",
+     "type": "textarea",
+     "default": "",
+     "targets": [
+      [
+       "6",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "negative",
+     "label": "Prompt négatif",
+     "type": "textarea",
+     "default": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
+     "targets": [
+      [
+       "7",
+       "text"
+      ]
+     ]
+    },
+    {
+     "key": "width",
+     "label": "Largeur",
+     "type": "number",
+     "default": 1280,
+     "min": 256,
+     "max": 1280,
+     "step": 32,
+     "targets": [
+      [
+       "55",
+       "width"
+      ]
+     ]
+    },
+    {
+     "key": "height",
+     "label": "Hauteur",
+     "type": "number",
+     "default": 704,
+     "min": 256,
+     "max": 1280,
+     "step": 32,
+     "targets": [
+      [
+       "55",
+       "height"
+      ]
+     ]
+    },
+    {
+     "key": "frames",
+     "label": "Images (4n+1)",
+     "type": "number",
+     "default": 49,
+     "min": 5,
+     "max": 121,
+     "step": 4,
+     "targets": [
+      [
+       "55",
+       "length"
+      ]
+     ]
+    },
+    {
+     "key": "steps",
+     "label": "Étapes",
+     "type": "number",
+     "default": 20,
+     "min": 4,
+     "max": 50,
+     "step": 1,
+     "targets": [
+      [
+       "3",
+       "steps"
+      ]
+     ]
+    },
+    {
+     "key": "cfg",
+     "label": "Guidage (CFG)",
+     "type": "number",
+     "default": 5,
+     "min": 1,
+     "max": 12,
+     "step": 0.5,
+     "targets": [
+      [
+       "3",
+       "cfg"
+      ]
+     ]
+    },
+    {
+     "key": "seed",
+     "label": "Graine (-1 = aléatoire)",
+     "type": "seed",
+     "default": -1,
+     "targets": [
+      [
+       "3",
+       "seed"
+      ]
+     ]
+    }
+   ],
+   "graph": {
+    "3": {
+     "class_type": "KSampler",
+     "inputs": {
+      "seed": 0,
+      "steps": 20,
+      "cfg": 5,
+      "sampler_name": "uni_pc",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+       "48",
+       0
+      ],
+      "positive": [
+       "6",
+       0
+      ],
+      "negative": [
+       "7",
+       0
+      ],
+      "latent_image": [
+       "55",
+       0
+      ]
+     }
+    },
+    "6": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "38",
+       0
+      ]
+     }
+    },
+    "7": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "",
+      "clip": [
+       "38",
+       0
+      ]
+     }
+    },
+    "8": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "3",
+       0
+      ],
+      "vae": [
+       "39",
+       0
+      ]
+     }
+    },
+    "37": {
+     "class_type": "UNETLoader",
+     "inputs": {
+      "unet_name": "",
+      "weight_dtype": "default"
+     }
+    },
+    "38": {
+     "class_type": "CLIPLoader",
+     "inputs": {
+      "clip_name": "",
+      "type": "wan",
+      "device": "default"
+     }
+    },
+    "39": {
+     "class_type": "VAELoader",
+     "inputs": {
+      "vae_name": ""
+     }
+    },
+    "48": {
+     "class_type": "ModelSamplingSD3",
+     "inputs": {
+      "shift": 8,
+      "model": [
+       "37",
+       0
+      ]
+     }
+    },
+    "55": {
+     "class_type": "Wan22ImageToVideoLatent",
+     "inputs": {
+      "vae": [
+       "39",
+       0
+      ],
+      "width": 1280,
+      "height": 704,
+      "length": 49,
+      "batch_size": 1,
+      "start_image": [
+       "56",
+       0
+      ]
+     }
+    },
+    "56": {
+     "class_type": "LoadImage",
+     "inputs": {
+      "image": ""
+     }
+    },
+    "90": {
+     "class_type": "CreateVideo",
+     "inputs": {
+      "images": [
+       "8",
+       0
+      ],
+      "fps": 24
+     }
+    },
+    "91": {
+     "class_type": "SaveVideo",
+     "inputs": {
+      "video": [
+       "90",
+       0
+      ],
+      "filename_prefix": "video/LocalForge",
+      "format": "mp4",
+      "codec": "h264"
+     }
+    }
+   }
+  },
+  "hunyuan3d-img": {
+   "id": "hunyuan3d-img",
+   "name": "Hunyuan3D : image vers 3D",
+   "task": "img2mesh",
+   "output": "mesh",
+   "models": {
+    "ckpt": [
+     "54",
+     "ckpt_name"
+    ]
+   },
+   "fields": [
+    {
+     "key": "image",
+     "label": "Image de l’objet (fond uni conseillé)",
+     "type": "image",
+     "targets": [
+      [
+       "56",
+       "image"
+      ]
+     ]
+    },
+    {
+     "key": "steps",
+     "label": "Étapes",
+     "type": "number",
+     "default": 30,
+     "min": 5,
+     "max": 60,
+     "step": 1,
+     "targets": [
+      [
+       "3",
+       "steps"
+      ]
+     ]
+    },
+    {
+     "key": "cfg",
+     "label": "Guidage (CFG)",
+     "type": "number",
+     "default": 5,
+     "min": 1,
+     "max": 12,
+     "step": 0.5,
+     "targets": [
+      [
+       "3",
+       "cfg"
+      ]
+     ]
+    },
+    {
+     "key": "octree",
+     "label": "Résolution du maillage",
+     "type": "number",
+     "default": 256,
+     "min": 128,
+     "max": 512,
+     "step": 64,
+     "targets": [
+      [
+       "61",
+       "octree_resolution"
+      ]
+     ]
+    },
+    {
+     "key": "seed",
+     "label": "Graine (-1 = aléatoire)",
+     "type": "seed",
+     "default": -1,
+     "targets": [
+      [
+       "3",
+       "seed"
+      ]
+     ]
+    }
+   ],
+   "graph": {
+    "3": {
+     "class_type": "KSampler",
+     "inputs": {
+      "seed": 0,
+      "steps": 30,
+      "cfg": 5,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1,
+      "model": [
+       "70",
+       0
+      ],
+      "positive": [
+       "50",
+       0
+      ],
+      "negative": [
+       "50",
+       1
+      ],
+      "latent_image": [
+       "52",
+       0
+      ]
+     }
+    },
+    "50": {
+     "class_type": "Hunyuan3Dv2Conditioning",
+     "inputs": {
+      "clip_vision_output": [
+       "51",
+       0
+      ]
+     }
+    },
+    "51": {
+     "class_type": "CLIPVisionEncode",
+     "inputs": {
+      "clip_vision": [
+       "54",
+       1
+      ],
+      "image": [
+       "56",
+       0
+      ],
+      "crop": "none"
+     }
+    },
+    "52": {
+     "class_type": "EmptyLatentHunyuan3Dv2",
+     "inputs": {
+      "resolution": 3072,
+      "batch_size": 1
+     }
+    },
+    "54": {
+     "class_type": "ImageOnlyCheckpointLoader",
+     "inputs": {
+      "ckpt_name": ""
+     }
+    },
+    "56": {
+     "class_type": "LoadImage",
+     "inputs": {
+      "image": ""
+     }
+    },
+    "61": {
+     "class_type": "VAEDecodeHunyuan3D",
+     "inputs": {
+      "samples": [
+       "3",
+       0
+      ],
+      "vae": [
+       "54",
+       2
+      ],
+      "num_chunks": 8000,
+      "octree_resolution": 256
+     }
+    },
+    "62": {
+     "class_type": "VoxelToMeshBasic",
+     "inputs": {
+      "voxel": [
+       "61",
+       0
+      ],
+      "threshold": 0.6
+     }
+    },
+    "67": {
+     "class_type": "SaveGLB",
+     "inputs": {
+      "mesh": [
+       "62",
+       0
+      ],
+      "filename_prefix": "mesh/LocalForge"
+     }
+    },
+    "70": {
+     "class_type": "ModelSamplingAuraFlow",
+     "inputs": {
+      "shift": 1,
+      "model": [
+       "54",
+       0
+      ]
+     }
+    }
+   }
+  },
+  "hunyuan3d-mv": {
+   "id": "hunyuan3d-mv",
+   "name": "Hunyuan3D : plusieurs vues vers 3D",
+   "task": "mv2mesh",
+   "output": "mesh",
+   "models": {
+    "ckpt": [
+     "54",
+     "ckpt_name"
+    ]
+   },
+   "fields": [
+    {
+     "key": "front",
+     "label": "Vue de face",
+     "type": "image",
+     "targets": [
+      [
+       "100",
+       "image"
+      ]
+     ],
+     "optional": false,
+     "removeIfEmpty": [
+      "100",
+      "101"
+     ],
+     "unlink": [
+      [
+       "50",
+       "front"
+      ]
+     ],
+     "group": "views"
+    },
+    {
+     "key": "left",
+     "label": "Vue de gauche",
+     "type": "image",
+     "targets": [
+      [
+       "102",
+       "image"
+      ]
+     ],
+     "optional": true,
+     "removeIfEmpty": [
+      "102",
+      "103"
+     ],
+     "unlink": [
+      [
+       "50",
+       "left"
+      ]
+     ],
+     "group": "views"
+    },
+    {
+     "key": "back",
+     "label": "Vue de dos",
+     "type": "image",
+     "targets": [
+      [
+       "104",
+       "image"
+      ]
+     ],
+     "optional": true,
+     "removeIfEmpty": [
+      "104",
+      "105"
+     ],
+     "unlink": [
+      [
+       "50",
+       "back"
+      ]
+     ],
+     "group": "views"
+    },
+    {
+     "key": "right",
+     "label": "Vue de droite",
+     "type": "image",
+     "targets": [
+      [
+       "106",
+       "image"
+      ]
+     ],
+     "optional": true,
+     "removeIfEmpty": [
+      "106",
+      "107"
+     ],
+     "unlink": [
+      [
+       "50",
+       "right"
+      ]
+     ],
+     "group": "views"
+    },
+    {
+     "key": "steps",
+     "label": "Étapes",
+     "type": "number",
+     "default": 30,
+     "min": 5,
+     "max": 60,
+     "step": 1,
+     "targets": [
+      [
+       "3",
+       "steps"
+      ]
+     ]
+    },
+    {
+     "key": "cfg",
+     "label": "Guidage (CFG)",
+     "type": "number",
+     "default": 5,
+     "min": 1,
+     "max": 12,
+     "step": 0.5,
+     "targets": [
+      [
+       "3",
+       "cfg"
+      ]
+     ]
+    },
+    {
+     "key": "octree",
+     "label": "Résolution du maillage",
+     "type": "number",
+     "default": 256,
+     "min": 128,
+     "max": 512,
+     "step": 64,
+     "targets": [
+      [
+       "61",
+       "octree_resolution"
+      ]
+     ]
+    },
+    {
+     "key": "seed",
+     "label": "Graine (-1 = aléatoire)",
+     "type": "seed",
+     "default": -1,
+     "targets": [
+      [
+       "3",
+       "seed"
+      ]
+     ]
+    }
+   ],
+   "graph": {
+    "3": {
+     "class_type": "KSampler",
+     "inputs": {
+      "seed": 0,
+      "steps": 30,
+      "cfg": 5,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1,
+      "model": [
+       "70",
+       0
+      ],
+      "positive": [
+       "50",
+       0
+      ],
+      "negative": [
+       "50",
+       1
+      ],
+      "latent_image": [
+       "52",
+       0
+      ]
+     }
+    },
+    "50": {
+     "class_type": "Hunyuan3Dv2ConditioningMultiView",
+     "inputs": {
+      "front": [
+       "101",
+       0
+      ],
+      "left": [
+       "103",
+       0
+      ],
+      "back": [
+       "105",
+       0
+      ],
+      "right": [
+       "107",
+       0
+      ]
+     }
+    },
+    "52": {
+     "class_type": "EmptyLatentHunyuan3Dv2",
+     "inputs": {
+      "resolution": 3072,
+      "batch_size": 1
+     }
+    },
+    "54": {
+     "class_type": "ImageOnlyCheckpointLoader",
+     "inputs": {
+      "ckpt_name": ""
+     }
+    },
+    "61": {
+     "class_type": "VAEDecodeHunyuan3D",
+     "inputs": {
+      "samples": [
+       "3",
+       0
+      ],
+      "vae": [
+       "54",
+       2
+      ],
+      "num_chunks": 8000,
+      "octree_resolution": 256
+     }
+    },
+    "62": {
+     "class_type": "VoxelToMeshBasic",
+     "inputs": {
+      "voxel": [
+       "61",
+       0
+      ],
+      "threshold": 0.6
+     }
+    },
+    "67": {
+     "class_type": "SaveGLB",
+     "inputs": {
+      "mesh": [
+       "62",
+       0
+      ],
+      "filename_prefix": "mesh/LocalForge"
+     }
+    },
+    "70": {
+     "class_type": "ModelSamplingAuraFlow",
+     "inputs": {
+      "shift": 1,
+      "model": [
+       "54",
+       0
+      ]
+     }
+    },
+    "100": {
+     "class_type": "LoadImage",
+     "inputs": {
+      "image": ""
+     }
+    },
+    "101": {
+     "class_type": "CLIPVisionEncode",
+     "inputs": {
+      "clip_vision": [
+       "54",
+       1
+      ],
+      "image": [
+       "100",
+       0
+      ],
+      "crop": "none"
+     }
+    },
+    "102": {
+     "class_type": "LoadImage",
+     "inputs": {
+      "image": ""
+     }
+    },
+    "103": {
+     "class_type": "CLIPVisionEncode",
+     "inputs": {
+      "clip_vision": [
+       "54",
+       1
+      ],
+      "image": [
+       "102",
+       0
+      ],
+      "crop": "none"
+     }
+    },
+    "104": {
+     "class_type": "LoadImage",
+     "inputs": {
+      "image": ""
+     }
+    },
+    "105": {
+     "class_type": "CLIPVisionEncode",
+     "inputs": {
+      "clip_vision": [
+       "54",
+       1
+      ],
+      "image": [
+       "104",
+       0
+      ],
+      "crop": "none"
+     }
+    },
+    "106": {
+     "class_type": "LoadImage",
+     "inputs": {
+      "image": ""
+     }
+    },
+    "107": {
+     "class_type": "CLIPVisionEncode",
+     "inputs": {
+      "clip_vision": [
+       "54",
+       1
+      ],
+      "image": [
+       "106",
+       0
+      ],
+      "crop": "none"
+     }
+    }
+   }
+  }
+ }
+}

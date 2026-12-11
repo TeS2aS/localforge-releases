@@ -1,0 +1,36 @@
+# Publie une version de LocalForge à partir d'une release en brouillon contenant LocalForge-Setup-x64.exe.
+# Génère manifest.json signé (Ed25519, secret LOCALFORGE_SIGNING_KEY), l'ajoute à la release et la publie.
+name: Publier une version
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Étiquette de la release en brouillon (ex. v0.1.1)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Récupérer l'installateur du brouillon
+        run: |
+          gh release view "$TAG" --json isDraft,body --jq '.isDraft' | grep -q true || { echo "La release $TAG n'est pas un brouillon"; exit 1; }
+          gh release view "$TAG" --json body --jq '.body' > notes.md
+          gh release download "$TAG" --pattern 'LocalForge-Setup-x64.exe' --dir dl
+      - name: Générer et signer le manifeste
+        env:
+          LOCALFORGE_SIGNING_KEY: ${{ secrets.LOCALFORGE_SIGNING_KEY }}
+        run: |
+          node tools/sign-release.mjs manifest --version "$TAG" --notes notes.md --file dl/LocalForge-Setup-x64.exe \
+            --url "https://github.com/${{ github.repository }}/releases/download/$TAG/LocalForge-Setup-x64.exe" --out manifest.json
+      - name: Publier
+        run: |
+          gh release upload "$TAG" manifest.json manifest.json.sig --clobber
+          gh release edit "$TAG" --draft=false --latest
